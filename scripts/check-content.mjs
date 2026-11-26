@@ -1,0 +1,9 @@
+/* Content guard-rails: fails the build on stale pricing wording or leftover old-site copy. */
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+const BAD = [[/all-in/i, '"all-in" (price is + GST and excludes Claude)'], [/includings/, "typo"], [/Most people save/i, "unsubstantiated hours claim"], [/Digi team|Digital Team</, "old brand name"]];
+const files = []; const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : /\.(astro|md|js)$/.test(f) && files.push(p); });
+walk("src");
+let fail = 0;
+for (const f of files) { const s = readFileSync(f, "utf8"); for (const [re, why] of BAD) if (re.test(s)) { console.error(`✗ ${f}: ${why}`); fail++; } }
+console.log(fail ? `${fail} problem(s)` : `✓ ${files.length} files checked`); process.exit(fail ? 1 : 0);

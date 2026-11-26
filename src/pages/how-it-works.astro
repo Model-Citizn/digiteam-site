@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Answer from "../components/Answer.astro";
+import Faq from "../components/Faq.astro";
+import Cta from "../components/Cta.astro";
+import { STEPS, PRICING, FAQS, money } from "../lib/site.js";
+import { breadcrumbJsonLd, howToJsonLd, faqJsonLd } from "../lib/seo.js";
+const crumbs = [["Home", "/"], ["How it works", "/how-it-works"]];
+const faqs = [FAQS[3], FAQS[2], FAQS[4], FAQS[6], FAQS[7]];
+const timeline = [
+  ["Week 0", "Discovery call", "Free 30-minute call to see whether it fits. No obligation."],
+  ["Week 1", "Session 1: discovery & design", "We map your workflows, tools and the jobs you want off your desk, and design the six workers."],
+  ["Week 2", "Session 2: build & deploy", "We build each worker in your Claude account, connect your tools and test it on real tasks from your week."],
+  ["Week 2–3", "Session 3: train & handover", "We walk you through every worker. You're live and own the setup."],
+  ["Month 1", "Support included", "Questions and fixes as you use the team day to day."],
+  ["Months 2–3", "Management", "A monthly check-in to tune the workers, add capabilities and hand over to self-service."],
+];
+---
+<Base title="How it works: live in 2–3 weeks" description="Digiteam sets up six AI workers in three remote Microsoft Teams sessions: discovery and design, build and deploy, train and handover. Live in 2–3 weeks." jsonLd={[breadcrumbJsonLd(crumbs), howToJsonLd(), faqJsonLd(faqs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>How Digiteam <em>works.</em></h1>
+    <Answer text={`Digiteam is set up in ${PRICING.sessions} remote sessions over Microsoft Teams: discovery and design, build and deploy, then training and handover. You're live in ${PRICING.liveInWeeks} weeks. Support runs to the end of month ${PRICING.projectMonths}, and the workers live in your own Claude account, so you keep them.`} />
+  </section>
+  <section class="section alt"><div class="wrap">
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      {STEPS.map((s, i) => <li class="step"><span class="n">{i + 1}</span><h2 style="font-size:1.35rem">{s.name}</h2><p>{s.body}</p><span class="len">{s.length}</span></li>)}
+    </ol>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Timeline</span><h2>From first call to <em>self-service.</em></h2></div>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>When</th><th>What happens</th><th>Detail</th></tr></thead>
+      <tbody>{timeline.map(([w, t, d]) => <tr><td>{w}</td><td>{t}</td><td>{d}</td></tr>)}</tbody>
+    </table></div>
+  </div></section>
+  <section class="section alt"><div class="wrap grid g3">
+    <div class="card"><span class="ic-chip"><Icon name="key" /></span><h3>What you need</h3><p>A Claude Pro or Max subscription, access to the tools you want connected (Microsoft 365 or Google Workspace, for example) and about four hours across three sessions.</p></div>
+    <div class="card"><span class="ic-chip steel"><Icon name="layers" /></span><h3>What you get</h3><p>Six workers, each with its own instructions, examples and tool connections, plus a short guide to using and updating them.</p></div>
+    <div class="card"><span class="ic-chip"><Icon name="badge" /></span><h3>Who stays in control</h3><p>You do. Workers draft and prepare. Anything that's sent, signed, booked or published needs your approval.</p></div>
+  </div></section>
+  <section class="section"><div class="wrap narrow"><div class="sec-head"><h2>Setup <em>questions.</em></h2></div><Faq items={faqs} /></div></section>
+  <Cta />
+</Base>

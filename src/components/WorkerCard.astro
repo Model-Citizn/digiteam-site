@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+const { w } = Astro.props;
+const acc = w.accent === "steel" ? "steel" : "";
+---
+<div class="flip" data-flip>
+  <div class="flip-in">
+    <article class={`face ${acc ? "steel-acc" : ""}`}>
+      <span class={`ic-chip ${acc}`}><Icon name={w.icon} /></span>
+      <h3 class="name">{w.name}</h3>
+      <span class="role">{w.role}</span>
+      <p>{w.blurb}</p>
+      <span class="spacer"></span>
+      <button class="flip-btn" type="button" aria-label={`Show what ${w.name} does`}>Tap to see {w.name} in action ↻</button>
+    </article>
+    <article class="face back" aria-hidden="true">
+      <span class="role">{w.name} · {w.role}</span>
+      <p>{w.detail}</p>
+      <span class="spacer"></span>
+      <span class="inaction">In action</span>
+      <p class="ex">{w.example}</p>
+      <a href={`/team/${w.slug}`} tabindex="-1">More about {w.name} →</a>
+      <button class="flip-btn" type="button" tabindex="-1">↺ Flip back</button>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+---
+/* The direct answer every page opens with: what search snippets and AI assistants quote. */
+const { text, label = "Short answer" } = Astro.props;
+---
+<div class="answer"><span class="eyebrow">{label}</span><p>{text}</p></div>

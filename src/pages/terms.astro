@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { SITE, PRICING, IS_PRODUCTION, money } from "../lib/site.js";
+const crumbs = [["Home", "/"], ["Terms of service", "/terms"]];
+---
+<Base title="Terms of service" description="The terms that apply when you buy the Digiteam AI digital team setup from Model Citizn: scope, fees, GST, your responsibilities and limits.">
+  <section class="wrap page-head narrow" style="margin-inline:auto"><Crumbs items={crumbs} /><h1 style="font-size:clamp(2rem,4vw,3rem)">Terms of service</h1><p class="updated">Last updated 26 November 2026</p>
+    {!IS_PRODUCTION && <p class="draft-note">Draft for legal review before launch. In particular: refund and cancellation terms, liability cap, and governing law.</p>}
+  </section>
+  <section class="wrap narrow" style="margin-inline:auto;padding-bottom:80px"><div class="prose">
+    <p>These terms apply when you buy the Digiteam service from {SITE.legalName}{SITE.abn ? ` (ABN ${SITE.abn})` : ""} ("we", "us"). By paying for the service, you agree to them.</p>
+    <h2>1. The service</h2>
+    <p>We design, build and configure six AI digital workers in your own Claude account over {PRICING.sessions} remote sessions, connect the tools agreed in discovery, and support you until the end of month {PRICING.projectMonths}.</p>
+    <h2>2. Fees</h2>
+    <ul>
+      <li>Implementation: {money(PRICING.implementation)} + GST, payable upfront. Includes support during month 1.</li>
+      <li>Management: {money(PRICING.management)} + GST, invoiced after month 1. Covers support in months 2 and 3.</li>
+      <li>Total: {money(PRICING.total)} + GST. All prices are in Australian dollars.</li>
+    </ul>
+    <p>Your Claude subscription, and any other paid software you connect, are not included. You pay those providers directly under their own terms.</p>
+    <h2>3. Your responsibilities</h2>
+    <ul>
+      <li>Keep an active Claude subscription and the accounts needed for the agreed connections.</li>
+      <li>Give us the access and information the setup needs, and attend the sessions.</li>
+      <li>Review and approve anything a worker drafts before it is sent, signed, filed or relied on.</li>
+      <li>Use the workers lawfully and in line with your professional obligations and the terms of the tools they connect to.</li>
+    </ul>
+    <h2>4. AI output and professional advice</h2>
+    <p>AI workers can make mistakes. Their output is a draft or a starting point and you are responsible for checking it. No worker, including the legal and compliance worker, provides legal, tax, financial product or other professional advice. Get advice from a qualified professional where it matters.</p>
+    <h2>5. Ownership</h2>
+    <p>Once you have paid, you own the worker configurations we build in your account and may use and change them for your own business. We keep our general methods, templates and know-how, and may reuse them for other clients without your confidential information.</p>
+    <h2>6. Confidentiality</h2>
+    <p>We keep your confidential information confidential and use it only to deliver the service.</p>
+    <h2>7. Cancellation and refunds</h2>
+    <p>[To confirm: e.g. full refund if you cancel before session 1; after session 1, the implementation fee is non-refundable; management can be cancelled before it is invoiced.] Nothing in these terms excludes rights you have under the Australian Consumer Law.</p>
+    <h2>8. Liability</h2>
+    <p>To the extent the law allows, our total liability for the service is limited to the fees you paid us, and we are not liable for indirect or consequential loss, or for the output of AI models or third-party services we do not control.</p>
+    <h2>9. General</h2>
+    <p>These terms are governed by the laws of Victoria, Australia. Questions: <strong>{SITE.email}</strong>.</p>
+  </div></section>
+</Base>

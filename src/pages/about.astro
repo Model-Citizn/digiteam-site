@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Answer from "../components/Answer.astro";
+import Cta from "../components/Cta.astro";
+import { SITE, LINKS } from "../lib/site.js";
+import { breadcrumbJsonLd, personJsonLd } from "../lib/seo.js";
+const crumbs = [["Home", "/"], ["About", "/about"]];
+const creds = [
+  "Chartered Accountant, ex-PwC, KPMG, Investec and NAB",
+  "CEO and founder of Model Citizn and EXL Cloud",
+  "Co-author, CA ANZ Financial Modelling Study Guide",
+  "Creator of the AI-Powered Accountant course on Maven",
+  "Runs 6+ AI digital workers daily across 4 businesses",
+  "CCH-certified trainer · FMI-certified financial modeller",
+];
+---
+<Base title="About Lance Rubin, founder of Digiteam" description="Digiteam was built by Lance Rubin CA, founder of Model Citizn and EXL Cloud, who runs the same six AI workers across his own four businesses every day." jsonLd={[breadcrumbJsonLd(crumbs), personJsonLd()]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>Built by a practitioner, <em>not a vendor.</em></h1>
+    <Answer label="Who is behind Digiteam?" text="Digiteam is run by Lance Rubin, a Melbourne-based Chartered Accountant and founder of Model Citizn and EXL Cloud. He built the six-worker system for his own businesses first and runs it every day. Digiteam is a service of Model Citizn." />
+  </section>
+  <section class="section alt"><div class="wrap grid g2" style="gap:48px;align-items:start">
+    <div class="stack" id="lance-rubin">
+      <div class="avatar" aria-hidden="true">LR</div>
+      <h2 style="font-size:2rem">Lance Rubin, CA</h2>
+      <p class="muted">Founder · Model Citizn, EXL Cloud and Digiteam</p>
+      <p>Lance spent the first part of his career in audit, corporate finance and banking at PwC, KPMG, Investec and NAB. He now runs Model Citizn, a financial modelling and AI education business, and EXL Cloud, which connects Xero to Excel. He also works as a fractional CFO and teaches accountants how to use AI.</p>
+      <p>Digiteam came out of that work. Running several businesses at once meant the admin, research and compliance load kept growing. He built a team of Claude-based workers to carry it, refined them daily, and now sets up the same system for other people.</p>
+      <ul class="creds">{creds.map((c) => <li><Icon name="badge" />{c}</li>)}</ul>
+      <p>{SITE.founder.linkedin && <><a href={SITE.founder.linkedin} target="_blank" rel="noopener">Lance on LinkedIn ↗</a> · </>}<a href={LINKS.modelCitizn} target="_blank" rel="noopener">Model Citizn ↗</a> · <a href={LINKS.exlCloud} target="_blank" rel="noopener">EXL Cloud ↗</a></p>
+    </div>
+    <div class="card" style="gap:16px">
+      <p class="quote">“We eat our own cooking every single day. I wouldn't hand you a worker I don't trust to run my own business.”</p>
+      <p class="muted">Lance Rubin, CA</p>
+    </div>
+  </div></section>
+  <Cta />
+</Base>

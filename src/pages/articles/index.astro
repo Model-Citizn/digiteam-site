@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Cta from "../../components/Cta.astro";
+import { breadcrumbJsonLd } from "../../lib/seo.js";
+const posts = (await getCollection("articles", ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date || a.data.title.localeCompare(b.data.title));
+const crumbs = [["Home", "/"], ["Articles", "/articles"]];
+const blog = { "@context": "https://schema.org", "@type": "Blog", name: "Digiteam articles", url: "https://digiteam.com.au/articles", blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.data.title, url: `https://digiteam.com.au/articles/${p.id}`, datePublished: p.data.date.toISOString().slice(0, 10) })) };
+---
+<Base title="Articles: AI digital workers in practice" description="Plain-English guides on AI digital workers for consultants, fractional CFOs and founders: ROI, data safety in Australia and choosing a Claude plan." jsonLd={[breadcrumbJsonLd(crumbs), blog]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>AI digital workers, <em>in practice.</em></h1>
+    <p class="lead">Straight answers on setting up and running an AI team, from someone who runs one every day.</p>
+  </section>
+  <section class="wrap grid g2" style="padding-bottom:72px">
+    {posts.map((p) => (
+      <a class="card post" href={`/articles/${p.id}`}>
+        <div class="tags">{p.data.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}</div>
+        <h2 style="font-size:1.35rem">{p.data.title}</h2>
+        <p>{p.data.description}</p>
+        <span class="more">Read →</span>
+      </a>
+    ))}
+  </section>
+  <Cta />
+</Base>

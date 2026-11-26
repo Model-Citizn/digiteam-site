@@ -1,0 +1,51 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import Roi from "../../components/Roi.astro";
+import Faq from "../../components/Faq.astro";
+import Cta from "../../components/Cta.astro";
+import { AUDIENCES, TEAM, FAQS, PRICING, LINKS, money } from "../../lib/site.js";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, clip } from "../../lib/seo.js";
+
+export function getStaticPaths() { return AUDIENCES.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const crumbs = [["Home", "/"], ["Who it's for", "/for/fractional-cfos"], [a.label, `/for/${a.slug}`]];
+const byName = Object.fromEntries(TEAM.map((w) => [w.name, w]));
+const faqs = [FAQS[1], FAQS[3], FAQS[5], FAQS[4]];
+---
+<Base title={a.title} description={clip(a.answer, 155)} jsonLd={[breadcrumbJsonLd(crumbs), serviceJsonLd(), faqJsonLd(faqs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <nav class="btn-row" aria-label="Who it's for">
+      {AUDIENCES.map((o) => <a class={`btn ${o.slug === a.slug ? "btn-primary" : "btn-ghost"}`} style="min-height:38px;font-size:14px" href={`/for/${o.slug}`} aria-current={o.slug === a.slug ? "page" : undefined}>{o.label}</a>)}
+    </nav>
+    <h1>{a.h1.replace(/ for (.+)$/, " for ")}<em>{a.h1.match(/ for (.+)$/)?.[1]}</em></h1>
+    <Answer text={a.answer} />
+    <div class="btn-row"><a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a><a class="btn btn-ghost" href="/pricing">Pricing</a></div>
+  </section>
+
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Sound familiar?</span><h2>Where your week <em>goes.</em></h2></div>
+    <div class="grid g4">{a.pains.map(([t, b]) => <div class="pain"><h3>{t}</h3><p>{b}</p></div>)}</div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Your team in practice</span><h2>A week with <em>your Digiteam.</em></h2></div>
+    <div class="grid g3">{a.uses.map(([n, t]) => { const w = byName[n]; return (
+      <a class="card" href={`/team/${w.slug}`}><span class={`ic-chip ${w.accent === "steel" ? "steel" : ""}`}><Icon name={w.icon} /></span><h3>{w.name} · {w.role}</h3><p>{t}</p></a>
+    ); })}</div>
+  </div></section>
+
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The ROI</span><h2>What your time is <em>worth.</em></h2></div>
+    <Roi />
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <div class="sec-head"><h2>Common <em>questions.</em></h2></div>
+    <Faq items={faqs} />
+  </div></section>
+  <Cta />
+</Base>

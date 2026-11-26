@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { SITE, LINKS } from "../lib/site.js";
+import { breadcrumbJsonLd } from "../lib/seo.js";
+const crumbs = [["Home", "/"], ["Contact", "/contact"]];
+---
+<Base title="Book a free discovery call" description="Book a free 30-minute Digiteam discovery call with Lance Rubin, or email lance@modelcitizn.com. We'll map your workflows and what six AI workers could do." jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>Let's map your <em>digital team.</em></h1>
+    <p class="lead">Book a free 30-minute call. We'll look at how your week runs and show you what your six workers could take off your desk. No obligation.</p>
+  </section>
+  <section class="wrap grid g3" style="padding-bottom:88px">
+    <div class="card"><span class="ic-chip"><Icon name="calendar" /></span><h2 style="font-size:1.35rem">Book a call</h2><p>Pick a time that suits on Lance's calendar.</p><a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener">Open calendar</a></div>
+    <div class="card"><span class="ic-chip steel"><Icon name="mail" /></span><h2 style="font-size:1.35rem">Email Lance</h2><p>Questions first? Email directly.</p><p><strong style="user-select:all">{SITE.email}</strong></p></div>
+    <div class="card"><span class="ic-chip"><Icon name="arrow" /></span><h2 style="font-size:1.35rem">Ready now?</h2><p>Skip the call and start setup this week.</p><a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">Buy now</a></div>
+  </section>
+</Base>

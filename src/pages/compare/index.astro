@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import Cta from "../../components/Cta.astro";
+import { breadcrumbJsonLd } from "../../lib/seo.js";
+const items = await getCollection("compare");
+const crumbs = [["Home", "/"], ["Compare", "/compare"]];
+---
+<Base title="Compare Digiteam with the alternatives" description="How Digiteam compares with a virtual assistant, Microsoft 365 Copilot and setting up Claude yourself: cost, setup, control and when each fits better." jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>Digiteam vs <em>the alternatives.</em></h1>
+    <Answer text="The usual alternatives to Digiteam are a virtual assistant, Microsoft 365 Copilot, or setting up Claude yourself. Each comparison below covers cost, setup effort, control and when the alternative is the better choice." />
+  </section>
+  <section class="wrap grid g3" style="padding-bottom:72px">
+    {items.map((e) => <a class="card" href={`/compare/${e.id}`}><h2 style="font-size:1.3rem">{e.data.title}</h2><p>{e.data.description}</p><span class="more">Read the comparison →</span></a>)}
+  </section>
+  <Cta />
+</Base>

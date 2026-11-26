@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { SITE, IS_PRODUCTION } from "../lib/site.js";
+const crumbs = [["Home", "/"], ["Privacy policy", "/privacy"]];
+---
+<Base title="Privacy policy" description="How Model Citizn, which runs Digiteam, collects, uses and protects personal information under the Australian Privacy Principles.">
+  <section class="wrap page-head narrow" style="margin-inline:auto"><Crumbs items={crumbs} /><h1 style="font-size:clamp(2rem,4vw,3rem)">Privacy policy</h1><p class="updated">Last updated 26 November 2026</p>
+    {!IS_PRODUCTION && <p class="draft-note">Draft for legal review before launch.</p>}
+  </section>
+  <section class="wrap narrow" style="margin-inline:auto;padding-bottom:80px"><div class="prose">
+    <p>Digiteam is a service of {SITE.legalName}{SITE.abn ? ` (ABN ${SITE.abn})` : ""} ("we", "us"). This policy explains how we handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li>Contact details you give us: name, email, phone, business name and role.</li>
+      <li>Booking details when you schedule a call through Calendly.</li>
+      <li>Payment and billing details processed by Stripe. We don't see or store your full card number.</li>
+      <li>Information about your workflows and tools that you share during discovery and setup sessions.</li>
+      <li>Basic website usage data, such as pages visited and device type, if analytics are enabled.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>To respond to enquiries, deliver and support the Digiteam service, invoice you, improve our service and, with your consent, send occasional updates. We don't sell personal information.</p>
+    <h2>Your Claude account and connected tools</h2>
+    <p>Your AI workers run inside your own Claude account, provided by Anthropic under Anthropic's terms and privacy policy. During setup we may, with your permission, access your Claude account and the tools you choose to connect so we can configure them. We access only what the setup needs, and you can remove our access at any time. We don't copy your emails, files or client data into our own systems.</p>
+    <h2>Who we share it with</h2>
+    <p>Service providers who help us run the business, such as Calendly (scheduling), Stripe (payments), Microsoft (Teams and email) and our accounting software. Some of these providers store data outside Australia, including in the United States. We take reasonable steps to make sure they protect it.</p>
+    <h2>Security and retention</h2>
+    <p>We take reasonable steps to protect personal information from misuse, loss and unauthorised access, and we keep it only as long as we need it for the purposes above or as the law requires.</p>
+    <h2>Access, correction and complaints</h2>
+    <p>You can ask to see or correct the personal information we hold about you, or make a complaint, by emailing <strong>{SITE.email}</strong>. We'll respond within 30 days. If you're not satisfied, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.</p>
+  </div></section>
+</Base>

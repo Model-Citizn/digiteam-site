@@ -1,0 +1,5 @@
+---
+/* Visible FAQ list. The same items go into FAQPage JSON-LD on the page. items: [[q, a], …] */
+const { items } = Astro.props;
+---
+<div class="faq">{items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>

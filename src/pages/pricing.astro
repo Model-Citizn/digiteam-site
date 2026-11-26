@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Answer from "../components/Answer.astro";
+import Roi from "../components/Roi.astro";
+import Faq from "../components/Faq.astro";
+import Cta from "../components/Cta.astro";
+import { PRICING, FAQS, LINKS, money, inclGst } from "../lib/site.js";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../lib/seo.js";
+const crumbs = [["Home", "/"], ["Pricing", "/pricing"]];
+---
+<Base title={`Pricing: ${money(PRICING.total)} + GST for your AI digital team`} description={`Digiteam costs ${money(PRICING.total)} + GST for the whole ${PRICING.projectMonths}-month project: ${money(PRICING.implementation)} setup incl. month-1 support, then ${money(PRICING.management)} for months 2–3. Claude subscription separate.`} jsonLd={[breadcrumbJsonLd(crumbs), serviceJsonLd(), faqJsonLd(FAQS)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>One team. <em>{money(PRICING.total)} + GST.</em></h1>
+    <Answer text={`Digiteam costs ${money(PRICING.total)} + GST (${money(inclGst(PRICING.total))} including GST) for the whole ${PRICING.projectMonths}-month project. That is ${money(PRICING.implementation)} + GST upfront for setup and month-1 support, and ${money(PRICING.management)} + GST, billed after month 1, for support in months 2 and 3. Your Claude Pro or Max subscription is separate and paid to Anthropic.`} />
+  </section>
+
+  <section class="wrap" style="padding-bottom:64px">
+    <div class="price-grid">
+      <div class="price-card hl">
+        <span class="eyebrow">Start here · Implementation</span>
+        <div class="amt">{money(PRICING.implementation)}<small>+ GST</small></div>
+        <span class="when">One-off, upfront. Includes month-1 support.</span>
+        <ul class="ticks">
+          <li><Icon name="check" />{PRICING.sessions} dedicated setup sessions over Microsoft Teams</li>
+          <li><Icon name="check" />6 custom AI digital workers</li>
+          <li><Icon name="check" />Full persona and capability design</li>
+          <li><Icon name="check" />Tool connections configured</li>
+          <li><Icon name="check" />Ready to use from day one</li>
+          <li><Icon name="check" />Support through month 1</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <span class="eyebrow">Then · Management</span>
+        <div class="amt">{money(PRICING.management)}<small>+ GST</small></div>
+        <span class="when">Covers months 2 and 3. Billed once, after month 1.</span>
+        <ul class="ticks">
+          <li><Icon name="check" />Monthly check-in session</li>
+          <li><Icon name="check" />Worker tuning and refinement</li>
+          <li><Icon name="check" />New capabilities added as you grow</li>
+          <li><Icon name="check" />Priority support by WhatsApp or email</li>
+          <li><Icon name="check" />Smooth handover to self-service</li>
+        </ul>
+      </div>
+    </div>
+    <div class="total-band">
+      <div><span class="eyebrow">Total, {PRICING.projectMonths}-month project</span><br /><b>{money(PRICING.total)} + GST</b> <span class="muted">({money(inclGst(PRICING.total))} incl. GST)</span></div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={LINKS.buy} target="_blank" rel="noopener">Buy now · start this week</a>
+        <a class="btn btn-ghost" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free call first</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">Not included: your Claude subscription (Pro or Max, billed by Anthropic) and any paid tools you choose to connect. No lock-in and no ongoing fee to us after month 3.</p>
+  </section>
+
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The ROI</span><h2>Will it pay for <em>itself?</em></h2><p class="lead">At $150 an hour and 9 hours a week, the time reclaimed covers the full fee in about two weeks. Try your own numbers.</p></div>
+    <Roi />
+    <p style="margin-top:18px"><a href="/articles/ai-assistant-roi-calculator-explained">How the ROI calculation works →</a></p>
+  </div></section>
+
+  <section class="section" id="faq"><div class="wrap narrow">
+    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Pricing <em>questions.</em></h2></div>
+    <Faq items={FAQS} />
+  </div></section>
+  <Cta />
+</Base>

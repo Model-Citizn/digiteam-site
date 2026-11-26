@@ -1,0 +1,152 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import WorkerCard from "../components/WorkerCard.astro";
+import Roi from "../components/Roi.astro";
+import Faq from "../components/Faq.astro";
+import Cta from "../components/Cta.astro";
+import { SITE, TEAM, AUDIENCES, STEPS, FAQS, PRICING, LINKS, money } from "../lib/site.js";
+import { serviceJsonLd, faqJsonLd, personJsonLd } from "../lib/seo.js";
+
+const ORBIT = [[6, 50], [28, 92], [74, 92], [94, 50], [74, 8], [28, 8]];
+const faqs = FAQS.slice(0, 6);
+---
+<Base
+  title="Digiteam: AI digital workers for consultants and founders"
+  description={SITE.description}
+  jsonLd={[serviceJsonLd(), personJsonLd(), faqJsonLd(faqs)]}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><Icon name="sparkles" />A done-for-you AI workforce · powered by Claude</span>
+        <h1>Your AI digital team. <em>Built for you.</em></h1>
+        <p class="lead">Digiteam sets up six AI workers on Claude, each built for one job: ops, strategy, research, builds, compliance and a chief of staff that runs them. You keep the advisory work. They take the admin, research and drafting around it.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a>
+          <a class="btn btn-ghost" href="/pricing">See pricing · {money(PRICING.total)} + GST</a>
+        </div>
+        <div class="hero-facts"><span>6 AI workers</span><span>Live in {PRICING.liveInWeeks} weeks</span><span>{PRICING.sessions} remote sessions</span><span>You own it</span></div>
+      </div>
+      <div class="orbit" aria-label="Your six AI workers">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="you"><b>You</b><small>In control</small></div>
+        {TEAM.map((w, i) => (
+          <a class={`node ${w.accent}`} href={`/team/${w.slug}`} style={`top:${ORBIT[i][0]}%;left:${ORBIT[i][1]}%`}>
+            <span class="ic"><Icon name={w.icon} /></span>{w.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid g2" style="align-items:center;gap:40px">
+      <div class="stack">
+        <span class="eyebrow">2-minute overview</span>
+        <h2>See your team <em>in action.</em></h2>
+        <p class="lead">How the six workers split a working week between them, and where you stay in charge.</p>
+        <div class="btn-row"><button class="btn btn-ghost" type="button" data-open-video><Icon name="play" />Watch the explainer</button></div>
+      </div>
+      <div class="video-card"><video src={LINKS.explainer} preload="metadata" muted playsinline controls aria-label="Digiteam explainer video"></video></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The problem</span>
+        <h2>You're brilliant at the work. You're also <em>everything else.</em></h2>
+        <p class="lead">Admin, research, follow-ups and compliance land on the same desk as the work you're paid for. Pick the one that sounds like you.</p>
+      </div>
+      <div class="grid g4">
+        {AUDIENCES.map((a) => (
+          <a class="card" href={`/for/${a.slug}`}>
+            <h3>{a.label}</h3>
+            <p>{a.pains[0][1]}</p>
+            <span class="more">How Digiteam helps →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The solution</span>
+        <h2>A team of six AI workers, <em>deployed for you.</em></h2>
+        <p class="lead">Each one has its own persona, capabilities and purpose, tuned to how you work.</p>
+      </div>
+      <div class="grid g3">
+        <div class="principle"><span class="num">01</span><h3>Not a chatbot</h3><p>Purpose-built workers with context about your role, your workflows and the way you operate, instead of a blank prompt box.</p></div>
+        <div class="principle"><span class="num">02</span><h3>No homework</h3><p>We do the setup end to end. You get a working system handed over, not a course to study.</p></div>
+        <div class="principle"><span class="num">03</span><h3>Not generic</h3><p>Every worker is scoped to your role, your industry and your Australian regulatory environment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Meet the team</span>
+        <h2>Six workers. Every one <em>shaped around you.</em></h2>
+        <p class="lead">Tap a card to see how each worker earns its keep.</p>
+      </div>
+      <div class="workers">{TEAM.map((w) => <WorkerCard w={w} />)}</div>
+      <p style="margin-top:22px"><a href="/team">Compare all six workers →</a></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="roi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The ROI</span>
+        <h2>See what your time is <em>actually worth.</em></h2>
+        <p class="lead">Drag the sliders to your own numbers.</p>
+      </div>
+      <Roi />
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Live in <em>{PRICING.liveInWeeks} weeks.</em></h2>
+        <p class="lead">Three focused sessions, all remote over Microsoft Teams. You end up owning the system, with no dependency on us.</p>
+      </div>
+      <ol class="steps" style="list-style:none;padding:0;margin:0">
+        {STEPS.map((s, i) => <li class="step"><span class="n">{i + 1}</span><h3>{s.name}</h3><p>{s.body}</p><span class="len">{s.length}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="pricing">
+    <div class="wrap grid g2" style="gap:40px;align-items:center">
+      <div class="stack">
+        <span class="eyebrow">The investment</span>
+        <h2>One team. <em>{money(PRICING.total)} + GST.</em></h2>
+        <p class="lead">That covers the whole {PRICING.projectMonths}-month project: {money(PRICING.implementation)} + GST upfront for setup and month-1 support, then {money(PRICING.management)} + GST for support in months 2 and 3. Your Claude subscription is separate; we'll help you pick the plan.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/pricing">Pricing and FAQs</a><a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">Buy now</a></div>
+      </div>
+      <div class="card" style="gap:14px">
+        <span class="eyebrow">Why us</span>
+        <h3 style="font-size:1.5rem">Built by a practitioner, not a vendor.</h3>
+        <p>Lance Rubin, CA (ex-PwC, KPMG, Investec, NAB) built this system for his own businesses first and runs it every day across four of them.</p>
+        <p class="quote" style="font-size:1.2rem">“We eat our own cooking every single day. I wouldn't hand you a worker I don't trust to run my own business.”</p>
+        <a href="/about">About Lance →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Common <em>questions.</em></h2></div>
+      <Faq items={faqs} />
+      <p style="margin-top:20px"><a href="/pricing#faq">All pricing questions →</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

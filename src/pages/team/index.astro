@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import WorkerCard from "../../components/WorkerCard.astro";
+import Cta from "../../components/Cta.astro";
+import { TEAM } from "../../lib/site.js";
+import { breadcrumbJsonLd, serviceJsonLd } from "../../lib/seo.js";
+const crumbs = [["Home", "/"], ["The team", "/team"]];
+---
+<Base title="The six AI digital workers" description="Meet the six Digiteam AI workers: an ops assistant, strategy advisor, research analyst, builder, compliance assistant and chief of staff, all on Claude." jsonLd={[breadcrumbJsonLd(crumbs), serviceJsonLd()]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>Six AI workers. <em>One team.</em></h1>
+    <Answer text="A Digiteam is six AI workers that run on Claude in your own account: Hulk (operations), Sam (strategy), Rich (research), Bob (builds and automations), Karen (legal and compliance) and Wally (chief of staff). Each has one job, its own instructions and the tool connections that job needs. Wally routes work between them." />
+  </section>
+  <section class="wrap" style="padding-bottom:56px"><div class="workers">{TEAM.map((w) => <WorkerCard w={w} />)}</div></section>
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">At a glance</span><h2>Who does <em>what.</em></h2></div>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>Worker</th><th>Job</th><th>Typical tasks</th><th>Boundary</th></tr></thead>
+      <tbody>
+        {TEAM.map((w) => <tr><td><a href={`/team/${w.slug}`}>{w.name}</a></td><td>{w.searchName}</td><td>{w.blurb}</td><td>{w.boundary}</td></tr>)}
+      </tbody>
+    </table></div>
+  </div></section>
+  <Cta />
+</Base>

@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import Faq from "../../components/Faq.astro";
+import Cta from "../../components/Cta.astro";
+import { breadcrumbJsonLd, faqJsonLd, articleJsonLd } from "../../lib/seo.js";
+
+export async function getStaticPaths() {
+  return (await getCollection("compare")).map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+const path = `/compare/${e.id}`;
+const crumbs = [["Home", "/"], ["Compare", "/compare"], [d.title, path]];
+const faqs = d.faqs.map((f) => [f.q, f.a]);
+---
+<Base title={d.title} description={d.description} ogType="article" jsonLd={[breadcrumbJsonLd(crumbs), articleJsonLd({ title: d.title, description: d.description, path, date: d.date }), ...(faqs.length ? [faqJsonLd(faqs)] : [])]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>{d.title.replace(/ vs .+$/, " vs ")}<em>{d.title.match(/ vs (.+)$/)?.[1]}</em></h1>
+    <p class="updated">Updated {d.date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })} · Lance Rubin, CA</p>
+    <Answer label="The short version" text={d.answer} />
+  </section>
+  <section class="wrap" style="padding-bottom:40px">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th></th><th>Digiteam</th><th>{d.alternative}</th></tr></thead>
+      <tbody>{d.rows.map((r) => <tr><td>{r.label}</td><td>{r.digiteam}</td><td>{r.other}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+  <section class="wrap" style="padding-bottom:40px"><div class="prose"><Content /></div></section>
+  {faqs.length > 0 && <section class="section alt"><div class="wrap narrow"><div class="sec-head"><h2>Questions</h2></div><Faq items={faqs} /></div></section>}
+  <Cta />
+</Base>

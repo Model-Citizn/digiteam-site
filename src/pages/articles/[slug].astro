@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import Faq from "../../components/Faq.astro";
+import Cta from "../../components/Cta.astro";
+import { TEAM } from "../../lib/site.js";
+import { breadcrumbJsonLd, faqJsonLd, articleJsonLd } from "../../lib/seo.js";
+
+export async function getStaticPaths() {
+  return (await getCollection("articles", ({ data }) => !data.draft)).map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+const path = `/articles/${e.id}`;
+const crumbs = [["Home", "/"], ["Articles", "/articles"], [d.title, path]];
+const faqs = d.faqs.map((f) => [f.q, f.a]);
+const workers = d.workers.map((s) => TEAM.find((w) => w.slug === s)).filter(Boolean);
+const fmt = (x) => x.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+---
+<Base title={d.title} description={d.description} ogType="article" jsonLd={[breadcrumbJsonLd(crumbs), articleJsonLd({ title: d.title, description: d.description, path, date: d.date, updated: d.updated }), ...(faqs.length ? [faqJsonLd(faqs)] : [])]}>
+  <article>
+    <header class="wrap page-head narrow" style="margin-inline:auto">
+      <Crumbs items={crumbs} />
+      <h1 style="font-size:clamp(2rem,4.6vw,3.4rem)">{d.title}</h1>
+      <p class="updated">By <a href="/about">Lance Rubin, CA</a> · {fmt(d.date)}{d.updated ? ` · updated ${fmt(d.updated)}` : ""}</p>
+      <Answer text={d.answer} />
+    </header>
+    <div class="wrap narrow" style="margin-inline:auto;padding-bottom:48px"><div class="prose"><Content /></div></div>
+  </article>
+  {faqs.length > 0 && <section class="section alt"><div class="wrap narrow"><div class="sec-head"><h2>Questions</h2></div><Faq items={faqs} /></div></section>}
+  {workers.length > 0 && (
+    <section class="section"><div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Workers in this article</span></div>
+      <div class="grid g3">{workers.map((w) => <a class="card" href={`/team/${w.slug}`}><span class={`ic-chip ${w.accent === "steel" ? "steel" : ""}`}><Icon name={w.icon} /></span><h3>{w.name} · {w.role}</h3><p>{w.blurb}</p></a>)}</div>
+    </div></section>
+  )}
+  <Cta />
+</Base>

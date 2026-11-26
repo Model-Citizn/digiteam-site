@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Answer from "../components/Answer.astro";
+import Cta from "../components/Cta.astro";
+import { IS_PRODUCTION } from "../lib/site.js";
+import { breadcrumbJsonLd } from "../lib/seo.js";
+const crumbs = [["Home", "/"], ["Results", "/case-studies"]];
+/*
+ * Case studies. draft: true entries show on staging only (with the note) and are hidden from the live build
+ * until the client has approved the wording.
+ */
+const CASES = [
+  {
+    who: "Lance Rubin · four businesses, including Model Citizn and EXL Cloud",
+    tag: "Founder · 4 businesses",
+    title: "Six workers running the admin layer across four businesses",
+    body: [
+      "Digiteam started here. Lance runs six workers every day across his four businesses, including Model Citizn (fractional CFO, modelling and AI education) and EXL Cloud (software).",
+      "Hulk clears the overnight inbox and preps each meeting. Rich briefs him before client and prospect calls. Karen does the first read on contracts and compliance questions. Bob builds the dashboards and tools. Wally coordinates multi-worker jobs such as board packs.",
+    ],
+    results: ["A 40-email backlog cleared into 6 decisions before 9am", "A full briefing pack built overnight for a 30-minute meeting", "A non-compliant clause caught before a contract was signed"],
+  },
+  {
+    who: "Aaron Lane",
+    tag: "Client",
+    title: "[Headline result for Aaron, to confirm]",
+    body: ["[Aaron's role and business, which workers he uses most, and what changed. Lance to supply, and Aaron to approve the wording.]"],
+    results: [],
+    draft: true,
+  },
+  {
+    who: "Sarah Balmer and team",
+    tag: "Client · team rollout",
+    title: "[Headline result for Sarah's team, to confirm]",
+    body: ["[Sarah's business, how the workers were set up for the wider team, and what changed. Lance to supply, and Sarah to approve the wording.]"],
+    results: [],
+    draft: true,
+  },
+  {
+    who: "An Australian construction contractor",
+    tag: "Client · custom worker",
+    title: "A custom AI estimator for tendering",
+    body: [
+      "Digiteam workers aren't limited to the core six. For a construction contractor we built a dedicated estimating worker alongside the standard team.",
+      "It handles tender intake, builds RFQs for subcontractors, levels the quotes that come back, drafts methodology and clarifications, and prepares the director pack for bid approval, each following the contractor's own estimating standards.",
+    ],
+    results: ["Tender intake to director pack in one guided workflow", "Quote levelling against the contractor's own templates", "Contract review flags before a bid is submitted"],
+    draft: false,
+  },
+].filter((c) => !(IS_PRODUCTION && c.draft));
+---
+<Base title="Results: how people use their Digiteam" description="How founders, consultants and teams use Digiteam's AI workers, from Lance Rubin's own four-business setup to a custom AI estimator for construction tenders." jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <h1>How people use <em>their Digiteam.</em></h1>
+    <Answer text="Digiteam was built for Lance Rubin's own four businesses and is now used by consultants, founders and their teams. Most setups use the core six workers. Some add a custom worker for an industry job, such as an AI estimator for a construction contractor's tendering." />
+  </section>
+  <section class="wrap grid" style="padding-bottom:72px;gap:22px">
+    {CASES.map((c) => (
+      <article class="card" style="padding:32px;gap:14px">
+        {c.draft && <p class="draft-note">Draft placeholder, shown on staging only. Hidden from the live site until the client approves the wording.</p>}
+        <span class="tag" style="width:fit-content">{c.tag}</span>
+        <h2 style="font-size:1.6rem">{c.title}</h2>
+        <p class="muted">{c.who}</p>
+        {c.body.map((p) => <p>{p}</p>)}
+        {c.results.length > 0 && <ul class="ticks">{c.results.map((r) => <li><Icon name="check" />{r}</li>)}</ul>}
+      </article>
+    ))}
+  </section>
+  <Cta title="Want results like these?" />
+</Base>

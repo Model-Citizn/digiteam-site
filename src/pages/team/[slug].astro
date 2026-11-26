@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import Answer from "../../components/Answer.astro";
+import Faq from "../../components/Faq.astro";
+import Cta from "../../components/Cta.astro";
+import { TEAM, PRICING, LINKS, SITE, money } from "../../lib/site.js";
+import { breadcrumbJsonLd, faqJsonLd, clip } from "../../lib/seo.js";
+
+export function getStaticPaths() { return TEAM.map((w) => ({ params: { slug: w.slug }, props: { w } })); }
+const { w } = Astro.props;
+const crumbs = [["Home", "/"], ["The team", "/team"], [`${w.name}: ${w.searchName}`, `/team/${w.slug}`]];
+const others = TEAM.filter((o) => o.slug !== w.slug);
+const acc = w.accent === "steel" ? "steel" : "";
+const svc = { "@context": "https://schema.org", "@type": "Service", name: `${w.name}, ${w.searchName}`, description: w.answer, provider: { "@id": SITE.url + "/#org" }, url: `${SITE.url}/team/${w.slug}`, isRelatedTo: { "@type": "Service", name: "Digiteam AI digital team setup", url: SITE.url + "/pricing" } };
+---
+<Base title={`${w.name}, your ${w.searchName}`} description={clip(w.answer, 155)} jsonLd={[breadcrumbJsonLd(crumbs), svc, faqJsonLd(w.faqs)]}>
+  <section class="wrap page-head">
+    <Crumbs items={crumbs} />
+    <span class={`ic-chip ${acc}`} style="width:56px;height:56px"><Icon name={w.icon} /></span>
+    <span class="eyebrow">{w.name} · {w.role}</span>
+    <h1>{w.searchName.replace(/^AI/, "Your AI")}, <em>built for you.</em></h1>
+    <Answer label={`What ${w.name} does`} text={w.answer} />
+  </section>
+
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head"><h2>What {w.name} <em>does.</em></h2></div>
+    <div class="grid g3">{w.does.map(([t, b]) => <div class="card"><h3>{t}</h3><p>{b}</p></div>)}</div>
+  </div></section>
+
+  <section class="section"><div class="wrap grid g2" style="gap:40px">
+    <div class="stack">
+      <span class="eyebrow">In action</span>
+      <p class="quote">{w.example}</p>
+      <p class="muted">From Lance Rubin's own Digiteam, which runs across his four businesses.</p>
+    </div>
+    <div class="stack">
+      <h3>Connects to</h3>
+      <ul class="ticks">{w.tools.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+      <h3 style="margin-top:12px">Where it stops</h3>
+      <p>{w.boundary}</p>
+    </div>
+  </div></section>
+
+  <section class="section alt"><div class="wrap narrow">
+    <div class="sec-head"><h2>Questions about <em>{w.name}.</em></h2></div>
+    <Faq items={w.faqs} />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Part of a team of six</span><h2>{w.name} works <em>alongside.</em></h2>
+      <p class="lead">{w.name} comes with the other five workers as one setup: {money(PRICING.total)} + GST for the {PRICING.projectMonths}-month project.</p></div>
+    <div class="grid g3">{others.map((o) => <a class="card" href={`/team/${o.slug}`}><span class={`ic-chip ${o.accent === "steel" ? "steel" : ""}`}><Icon name={o.icon} /></span><h3>{o.name} · {o.role}</h3><p>{o.blurb}</p></a>)}</div>
+  </div></section>
+  <Cta />
+</Base>

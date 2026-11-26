@@ -1,0 +1,119 @@
+---
+/*
+ * Base layout for every page: <head> (SEO, Open Graph, JSON-LD), nav, footer, explainer-video modal.
+ * Pages supply title, description, optional jsonLd[] and content.
+ */
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, LINKS, IS_PRODUCTION, IS_PREVIEW } from "../lib/site.js";
+import { orgJsonLd } from "../lib/seo.js";
+import "../styles/global.css";
+
+const { title, description, canonical, ogType = "website", jsonLd = [], noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonicalUrl = canonical || SITE.url + (path === "/" ? "/" : path);
+const ld = [orgJsonLd(), ...jsonLd];
+const indexable = IS_PRODUCTION && !noindex;
+const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${title} | Digiteam`;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={indexable ? "index, follow, max-snippet:-1, max-image-preview:large" : "noindex, nofollow"} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#121a2e" />
+    <meta property="og:site_name" content="Digiteam" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={SITE.url + "/og.png"} />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Digiteam articles" href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
+    {!IS_PREVIEW && (
+      <script is:inline>
+        /* Clickjacking protection: GitHub Pages can't send X-Frame-Options */
+        if (window.top !== window.self) { try { window.top.location = window.location; } catch (e) { document.documentElement.style.display = "none"; } }
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {!IS_PRODUCTION && <div class="staging-bar" role="note">Staging preview · hidden from search engines</div>}
+    <Nav current={path} />
+    <main id="main"><slot /></main>
+    <Footer />
+
+    <div id="video-modal" class="vm" hidden role="dialog" aria-modal="true" aria-label="Digiteam 2-minute overview">
+      <div class="vm-inner">
+        <button type="button" class="vm-close" aria-label="Close video">✕</button>
+        <video class="vm-video" controls playsinline preload="none" src={LINKS.explainer}></video>
+      </div>
+    </div>
+    <style is:global>
+      .vm { position: fixed; inset: 0; z-index: 90; background: rgba(6,10,20,.86); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+      .vm[hidden] { display: none; }
+      .vm-inner { position: relative; width: min(960px, 100%); }
+      .vm-video { width: 100%; border-radius: 16px; background: #000; }
+      .vm-close { position: absolute; right: 0; top: -48px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--navy-700); color: var(--cloud); cursor: pointer; font-size: 16px; }
+    </style>
+    <script>
+      const nav = document.getElementById("site-nav");
+      const onScroll = () => nav && (nav.dataset.scrolled = String(window.scrollY > 10));
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("nav-mobile");
+      toggle?.addEventListener("click", () => {
+        const open = menu!.hidden;
+        menu!.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "✕" : "☰";
+      });
+
+      /* Worker flip cards: click anywhere on a card (except links) to flip */
+      document.querySelectorAll<HTMLElement>("[data-flip]").forEach((card) => {
+        const faces = card.querySelectorAll<HTMLElement>(".face");
+        card.addEventListener("click", (e) => {
+          if ((e.target as Element).closest("a")) return;
+          const on = card.dataset.flipped !== "true";
+          card.dataset.flipped = String(on);
+          faces[0].setAttribute("aria-hidden", String(on));
+          faces[1].setAttribute("aria-hidden", String(!on));
+          faces[0].querySelectorAll("button,a").forEach((el) => el.setAttribute("tabindex", on ? "-1" : "0"));
+          faces[1].querySelectorAll("button,a").forEach((el) => el.setAttribute("tabindex", on ? "0" : "-1"));
+          (faces[on ? 1 : 0].querySelector("button") as HTMLElement)?.focus({ preventScroll: true });
+        });
+      });
+
+      /* Explainer video modal: any [data-open-video] opens it */
+      const modal = document.getElementById("video-modal")!;
+      const video = modal.querySelector("video")!;
+      const close = () => { video.pause(); modal.hidden = true; document.body.style.overflow = ""; };
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest("[data-open-video]")) return;
+        e.preventDefault();
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        video.play().catch(() => {});
+      });
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      modal.querySelector(".vm-close")!.addEventListener("click", close);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+    </script>
+  </body>
+</html>
