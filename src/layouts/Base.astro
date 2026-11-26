@@ -83,11 +83,11 @@ const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${t
         if (nav) nav.dataset.open = String(open);
       });
 
-      /* Hero background video: skip it for data-saver and reduced-motion visitors (the poster stays) */
+      /* Hero background video: skip it for data-saver visitors (the poster still shows) */
       const saveData = (navigator as any).connection?.saveData;
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.querySelectorAll<HTMLVideoElement>(".hero-video").forEach((v) => {
-        if (saveData || still) { v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; }
+        if (saveData) { v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; }
       });
 
       /* Inline explainer: the play overlay starts the video and hides while it plays */

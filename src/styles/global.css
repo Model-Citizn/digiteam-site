@@ -25,7 +25,9 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Reduced motion: no smooth scrolling, no scroll-triggered fades, instant transitions. The ambient hero video and the
+   slow float on the worker tiles still run, as on the live site (Windows often reports this setting by default). */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 body {
   margin: 0; color: var(--mist); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
   background: radial-gradient(60% 520px at 15% 0%, rgba(240,101,63,.13), transparent 70%), radial-gradient(50% 520px at 90% 0%, rgba(111,147,189,.11), transparent 70%), var(--navy);
@@ -123,7 +125,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero-facts { margin-top: 1.25rem; margin-left: -18px; display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--mist-dim); font-size: 14px; clip-path: inset(0 0 0 18px); }
 .hero-facts span::before { content: "·"; display: inline-block; width: 18px; text-align: center; }
 @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 56px; } }
-@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 
 /* Orbit (hero visual) — dashed spokes from "You", floating worker tiles */
 @keyframes dtFloat { 0%, 100% { transform: translate(-50%,-50%) translateY(0) rotate(0deg); } 50% { transform: translate(-50%,-50%) translateY(-14px) rotate(2deg); } }
