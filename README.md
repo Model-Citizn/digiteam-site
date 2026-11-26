@@ -16,5 +16,5 @@ npm ci && npm run dev    # http://localhost:4321
 npm run check && npm run build
 ```
 
-Staging: leave repo variable `SITE_ENV` unset (noindex, robots disallow, staging bar). Go live: `SITE_ENV=production`.
+Live since 27 Nov 2026: deploys build for production by default (indexable). For a noindex staging build, set repo variable `SITE_ENV=staging`.
 Case studies marked `draft: true` in `src/pages/case-studies.astro` are hidden from the production build.
