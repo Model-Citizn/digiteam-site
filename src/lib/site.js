@@ -8,7 +8,7 @@
 export const SITE = {
   name: "Digiteam",
   legalName: "Model Citizn Pty Limited", // as on modelcitizn.com (privacy policy), Nov 2026
-  abn: "", // ⚠ not published on modelcitizn.com; add the ABN — shown in the footer, terms and Organization schema once set
+  abn: "34 609 855 058", // ABN Lookup, confirmed by Lance Nov 2026
   url: "https://digiteam.com.au",
   tagline: "Your AI digital team. Built for you.",
   description:
