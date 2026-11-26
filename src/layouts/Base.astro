@@ -15,6 +15,10 @@ const canonicalUrl = canonical || SITE.url + (path === "/" ? "/" : path);
 const ld = [orgJsonLd(), ...jsonLd];
 const indexable = IS_PRODUCTION && !noindex;
 const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${title} | Digiteam`;
+/* Background still for the top band of inner pages, by section (stills cut from the home hero video) */
+const SNAPS = { team: "desk", pricing: "dashboard", "how-it-works": "laptop", for: "office", about: "window", "case-studies": "charts", articles: "window", compare: "charts", contact: "desk" };
+const section = path.split("/")[1] || "";
+const snap = section ? SNAPS[section] || "office" : null;
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -52,7 +56,7 @@ const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${t
     <a class="skip-link" href="#main">Skip to content</a>
     {!IS_PRODUCTION && <div class="staging-bar" role="note">Staging preview · hidden from search engines</div>}
     <Nav current={path} />
-    <main id="main"><slot /></main>
+    <main id="main" style={snap ? `--snap:url(/media/snaps/${snap}.jpg)` : undefined}><slot /></main>
     <Footer />
 
     <div id="video-modal" class="vm" hidden role="dialog" aria-modal="true" aria-label="Digiteam 2-minute overview">

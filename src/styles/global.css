@@ -274,7 +274,19 @@ a.card:hover { border-color: var(--coral-40); background: rgba(25,35,59,.6); tra
 .crumbs a { color: var(--mist); text-decoration: none; }
 .crumbs a:hover { color: var(--cloud); }
 .crumbs span[aria-hidden] { opacity: .5; }
-.page-head { padding-block: clamp(48px, 8vw, 96px) clamp(32px, 4vw, 56px); display: grid; gap: 20px; }
+.page-head { position: relative; isolation: isolate; padding-block: clamp(48px, 8vw, 96px) clamp(40px, 5vw, 64px); display: grid; gap: 20px; }
+/* Inner-page top band: a still from the hero video under the same navy wash, aurora and grid as the home hero.
+   Full-bleed from inside .wrap, and slides up under the transparent nav. The still is set per page as --snap on <main>. */
+.page-head::before, .page-head::after { content: ""; position: absolute; top: calc(-1 * var(--nav-h)); bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; }
+.page-head::before { z-index: -2; background:
+  linear-gradient(to bottom, rgba(18,26,46,.5) 0%, rgba(18,26,46,.35) 40%, rgba(18,26,46,.82) 82%, #121a2e 100%),
+  var(--aurora),
+  linear-gradient(rgba(18,26,46,.56), rgba(18,26,46,.56)),
+  var(--snap, none) center 40% / cover no-repeat,
+  var(--navy); }
+.page-head::after { z-index: -1; background-image: var(--grid-tex); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%); }
+.page-head .answer { background: linear-gradient(rgba(240,101,63,.09), rgba(240,101,63,.09)), rgba(18,26,46,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.page-head .lead { color: #c3cddd; }
 .page-head h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); }
 .updated { font-size: 13px; color: var(--mist-dim); }
 
@@ -312,7 +324,8 @@ table.cmp tr:last-child td { border-bottom: 0; }
 /* CTA band — full-width aurora + grid, as the live closing section */
 .cta-section { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(80px, 11vw, 112px); }
 .cta-section > .cta-aurora, .cta-section > .cta-grid-tex { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.cta-aurora { background: radial-gradient(60% 50% at 15% 0%, rgba(240,101,63,.16), transparent 60%), radial-gradient(50% 50% at 90% 10%, rgba(111,147,189,.14), transparent 55%); }
+.cta-aurora { background: radial-gradient(60% 50% at 15% 0%, rgba(240,101,63,.16), transparent 60%), radial-gradient(50% 50% at 90% 10%, rgba(111,147,189,.14), transparent 55%),
+  linear-gradient(to bottom, #121a2e 0%, rgba(18,26,46,.72) 28%, rgba(18,26,46,.72) 72%, #121a2e 100%), var(--snap, none) center 45% / cover no-repeat; }
 .cta-band { max-width: 760px; margin-inline: auto; text-align: center; display: grid; justify-items: center; gap: 22px; }
 .cta-band h2 { line-height: 1.1; }
 .cta-band .lead { max-width: 36rem; }
