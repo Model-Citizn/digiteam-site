@@ -17,7 +17,7 @@ the old site or inferred; do not reuse in new copy until confirmed.
 | Chartered Accountant, ex-PwC, KPMG, Investec, NAB | About, home, schema | Old site; Lance's profile | To confirm |
 | Co-author, CA ANZ Financial Modelling Study Guide | About | Old site | To confirm |
 | Creator of the AI-Powered Accountant course (Maven) | About | Old site | To confirm |
-| CCH-certified trainer | About | Old site | To confirm |
+| Trainer for CCH for more than five years (not "certified") | About | Lance, 26 Nov 2026 | Confirmed |
 | ACCA trainer | About | Lance, 26 Nov 2026 | Confirmed |
 | Author, AI-Powered Accounting with Excel and Power BI | About | Lance, 26 Nov 2026 | Confirmed |
 | FMI certification | Removed | Lance, 26 Nov 2026: drop for now | Removed |
