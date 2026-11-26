@@ -16,7 +16,7 @@ faqs:
     a: "No. They're my own rule-of-thumb units for comparing tasks against each other. Check Anthropic's documentation for your plan's actual limits."
 ---
 
-When you run seven workers across four businesses, the binding constraint isn't the quality of the model. It's the session limit. Run out mid-task before a workshop or a client deliverable and the whole day bends around it. So I treat usage like a budget, with a check before every large spend.
+When you run seven workers across two businesses, the binding constraint isn't the quality of the model. It's the session limit. Run out mid-task before a workshop or a client deliverable and the whole day bends around it. So I treat usage like a budget, with a check before every large spend.
 
 ## What is the pre-flight check?
 

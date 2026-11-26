@@ -1,13 +1,13 @@
 ---
-title: "How do I run four businesses with seven AI digital workers?"
+title: "How do I run two businesses with seven AI digital workers?"
 description: "A working day with Lance Rubin's own Digiteam: morning briefing, inbox, research, decisions, builds and compliance across seven AI workers on Claude."
 date: 2026-11-26
-answer: "I run seven AI digital workers on Claude across four businesses. A scheduled briefing sets up the day, Hulk runs the admin, Rich researches, Sam pressure-tests decisions, Bob builds, Karen checks compliance, Ed designs training and Wally coordinates the rest. Every worker drafts and prepares. I make the calls and approve anything that leaves my desk."
+answer: "I run seven AI digital workers on Claude across Model Citizn and EXL Cloud. A scheduled briefing sets up the day, Hulk runs the admin, Rich researches, Sam pressure-tests decisions, Bob builds, Karen checks compliance, Ed designs training and Wally coordinates the rest. Every worker drafts and prepares. I make the calls and approve anything that leaves my desk."
 tags: ["AI digital workers", "Claude", "Productivity"]
 workers: ["ai-operations-assistant", "ai-strategy-advisor", "ai-research-analyst", "ai-automation-builder", "ai-compliance-assistant", "ai-chief-of-staff"]
 faqs:
   - q: "How many AI workers does one person need?"
-    a: "I run seven because I cover four businesses plus training work. Most clients start with the core six: operations, strategy, research, builds, compliance and a chief of staff. Add a specialist worker only when a job is big enough to need its own rules."
+    a: "I run seven because I cover two businesses plus training work. Most clients start with the core six: operations, strategy, research, builds, compliance and a chief of staff. Add a specialist worker only when a job is big enough to need its own rules."
   - q: "Do the workers talk to each other?"
     a: "Through Wally, the chief of staff. When I address the team, Wally decides who does what, passes each worker the context it needs and reports back on where everything stands."
   - q: "What stops a worker from doing something I didn't approve?"
@@ -16,7 +16,7 @@ faqs:
     a: "The structure carries over. The instructions, examples and tool connections are rebuilt around the client's own role, clients and standards during the Digiteam setup."
 ---
 
-I built Digiteam for myself before I offered it to anyone. I run four businesses, including Model Citizn and EXL Cloud, and I teach on top of that. The work clients pay me for is judgement. Almost everything around it can be prepared by someone else. These days, that someone is a team of seven AI workers on Claude.
+I built Digiteam for myself before I offered it to anyone. I run two businesses, Model Citizn and EXL Cloud, and I teach on top of that. The work clients pay me for is judgement. Almost everything around it can be prepared by someone else. These days, that someone is a team of seven AI workers on Claude.
 
 Here is how a normal day runs.
 

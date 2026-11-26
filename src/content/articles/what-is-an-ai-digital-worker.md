@@ -16,7 +16,7 @@ faqs:
     a: "Most people start with a small team that covers the main jobs on their desk. Digiteam sets up six: operations, strategy, research, builds, compliance and a chief of staff that coordinates the other five."
 ---
 
-The term gets used loosely, so here is a working definition from someone who runs six of them every day across four businesses.
+The term gets used loosely, so here is a working definition from someone who runs six of them every day across two businesses.
 
 ## A digital worker has a job description
 

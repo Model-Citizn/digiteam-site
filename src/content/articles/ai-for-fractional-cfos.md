@@ -14,7 +14,7 @@ faqs:
     a: "No. Clients hire a fractional CFO for judgement, accountability and advice. AI agents take the preparation work off the desk so more of the CFO's week is billable."
 ---
 
-I do fractional CFO and advisory work alongside running my other businesses. The work clients pay for is judgement. The work that fills the week is everything around it. That second category is where AI agents earn their keep.
+I do fractional CFO and advisory work alongside running EXL Cloud. The work clients pay for is judgement. The work that fills the week is everything around it. That second category is where AI agents earn their keep.
 
 ## Where does a fractional CFO's week actually go?
 
