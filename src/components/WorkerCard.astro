@@ -6,21 +6,23 @@ const acc = w.accent === "steel" ? "steel" : "";
 <div class="flip" data-flip>
   <div class="flip-in">
     <article class={`face ${acc ? "steel-acc" : ""}`}>
-      <span class={`ic-chip ${acc}`}><Icon name={w.icon} /></span>
+      <div class="top">
+        <span class={`ic-chip ${acc}`}><Icon name={w.icon} /></span>
+        <button class="flip-btn" type="button" aria-label={`Show what ${w.name} does`}>Tap to flip</button>
+      </div>
       <h3 class="name">{w.name}</h3>
       <span class="role">{w.role}</span>
-      <p>{w.blurb}</p>
-      <span class="spacer"></span>
-      <button class="flip-btn" type="button" aria-label={`Show what ${w.name} does`}>Tap to see {w.name} in action ↻</button>
+      <p class="blurb">{w.blurb}</p>
     </article>
-    <article class="face back" aria-hidden="true">
-      <span class="role">{w.name} · {w.role}</span>
+    <article class={`face back ${acc ? "steel-acc" : ""}`} aria-hidden="true">
+      <h3 class="back-title">{w.name} <span>· {w.role}</span></h3>
       <p>{w.detail}</p>
       <span class="spacer"></span>
-      <span class="inaction">In action</span>
-      <p class="ex">{w.example}</p>
-      <a href={`/team/${w.slug}`} tabindex="-1">More about {w.name} →</a>
-      <button class="flip-btn" type="button" tabindex="-1">↺ Flip back</button>
+      <div class="action"><span class="inaction">In action</span><p class="ex">{w.example}</p></div>
+      <div class="back-foot">
+        <a href={`/team/${w.slug}`} tabindex="-1">More about {w.name} →</a>
+        <button class="flip-btn" type="button" tabindex="-1">↺ Flip back</button>
+      </div>
     </article>
   </div>
 </div>

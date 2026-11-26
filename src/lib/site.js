@@ -63,6 +63,8 @@ export const ROI = { rate: 150, minRate: 75, maxRate: 400, hours: 9, minHours: 3
 export const LINKS = {
   book: "https://calendly.com/model_citizn", // swap for a dedicated Digiteam discovery-call event if Lance sets one up
   buy: "https://buy.stripe.com/3cIbJ3czB8f1gRC9TY6Ri00", // setup fee ($2,500 + GST) — Lance is fixing tax/product name in Stripe; replace URL when he sends the new one
+  heroVideo: "/media/hero-bg.mp4", // looping hero background, same footage as the original site (re-encoded, no audio)
+  heroPoster: "/media/hero-bg-poster.jpg",
   explainer: "/media/digiteam-explainer.mp4",
   explainerPoster: "/media/digiteam-explainer-poster.jpg",
   modelCitizn: "https://www.modelcitizn.com",

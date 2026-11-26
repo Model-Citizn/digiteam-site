@@ -26,7 +26,7 @@ const timeline = [
   </section>
   <section class="section alt"><div class="wrap">
     <ol class="steps" style="list-style:none;padding:0;margin:0">
-      {STEPS.map((s, i) => <li class="step"><span class="n">{i + 1}</span><h2 style="font-size:1.35rem">{s.name}</h2><p>{s.body}</p><span class="len">{s.length}</span></li>)}
+      {STEPS.map((s, i) => <li class="step"><div class="head"><span class="ic-chip lg"><Icon name={["compass", "hammer", "key"][i]} /></span><span class="n" aria-hidden="true">{i + 1}</span></div><h2 style="font-size:1.35rem">{s.name}</h2><p>{s.body}</p><span class="len">{s.length}</span></li>)}
     </ol>
   </div></section>
   <section class="section"><div class="wrap">

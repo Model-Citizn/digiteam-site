@@ -8,7 +8,10 @@ import Cta from "../components/Cta.astro";
 import { SITE, TEAM, AUDIENCES, STEPS, FAQS, PRICING, LINKS, BUY_LABEL, money } from "../lib/site.js";
 import { serviceJsonLd, faqJsonLd, personJsonLd } from "../lib/seo.js";
 
-const ORBIT = [[6, 50], [28, 92], [74, 92], [94, 50], [74, 8], [28, 8]];
+/* Worker positions around "You" (top %, left %), same layout as the live hero */
+const ORBIT = [[6, 50], [26, 90], [72, 86], [92, 50], [72, 14], [26, 10]];
+const PAIN_ICONS = ["clock", "alert", "fileWarning", "layers"];
+const STEP_ICONS = ["compass", "hammer", "key"];
 const faqs = FAQS.slice(0, 6);
 ---
 <Base
@@ -17,54 +20,68 @@ const faqs = FAQS.slice(0, 6);
   jsonLd={[serviceJsonLd(), personJsonLd(), faqJsonLd(faqs)]}
 >
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-video" src={LINKS.heroVideo} poster={LINKS.heroPoster} style={`background-image:url(${LINKS.heroPoster})`} autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+      <div class="hero-wash"></div>
+      <div class="hero-aurora"></div>
+      <div class="hero-grid-tex"></div>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill"><Icon name="sparkles" />A done-for-you AI workforce · powered by Claude</span>
-        <h1>Your AI digital team. <em>Built for you.</em></h1>
+        <h1>Your AI digital<br /><em>team.</em> Built for you.</h1>
         <p class="lead">Digiteam sets up six AI workers on Claude, each built for one job: ops, strategy, research, builds, compliance and a chief of staff that runs them. You keep the advisory work. They take the admin, research and drafting around it.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a>
-          <a class="btn btn-ghost" href="/pricing">See pricing · {money(PRICING.total)} + GST</a>
+          <a class="btn btn-ghost" href="/pricing">See pricing · {money(PRICING.total)} + GST <Icon name="arrow" /></a>
         </div>
         <div class="hero-facts"><span>6 AI workers</span><span>Live in {PRICING.liveInWeeks} weeks</span><span>{PRICING.sessions} remote sessions</span><span>You own it</span></div>
       </div>
       <div class="orbit" aria-label="Your six AI workers">
-        <div class="ring"></div><div class="ring r2"></div>
-        <div class="you"><b>You</b><small>In control</small></div>
+        <svg class="spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="dtlg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#f0653f" stop-opacity=".6" /><stop offset="100%" stop-color="#6f93bd" stop-opacity=".2" /></linearGradient></defs>
+          {ORBIT.map(([t, l]) => <line x1="50" y1="50" x2={l} y2={t} stroke="url(#dtlg)" stroke-width=".4" stroke-dasharray="1.5 2" />)}
+        </svg>
+        <div class="you"><small>You</small><b>In control</b></div>
         {TEAM.map((w, i) => (
-          <a class={`node ${w.accent}`} href={`/team/${w.slug}`} style={`top:${ORBIT[i][0]}%;left:${ORBIT[i][1]}%`}>
-            <span class="ic"><Icon name={w.icon} /></span>{w.name}
+          <a class={`node ${w.accent}`} href={`/team/${w.slug}`} style={`top:${ORBIT[i][0]}%;left:${ORBIT[i][1]}%;animation-delay:${(i * 0.6).toFixed(1)}s`}>
+            <Icon name={w.icon} />{w.name}
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap grid g2" style="align-items:center;gap:40px">
-      <div class="stack">
-        <span class="eyebrow">2-minute overview</span>
+  <section class="section">
+    <div class="wrap">
+      <div class="video-head">
+        <span class="pill"><Icon name="sparkles" />2-minute overview</span>
         <h2>See your team <em>in action.</em></h2>
         <p class="lead">How the six workers split a working week between them, and where you stay in charge.</p>
-        <div class="btn-row"><button class="btn btn-ghost" type="button" data-open-video><Icon name="play" />Watch the explainer</button></div>
       </div>
-      <div class="video-card"><video src={LINKS.explainer} poster={LINKS.explainerPoster} preload="metadata" muted playsinline controls aria-label="Digiteam explainer video"></video></div>
+      <div class="video-card">
+        <video src={LINKS.explainer} poster={LINKS.explainerPoster} preload="metadata" playsinline controls aria-label="Digiteam explainer video"></video>
+        <button class="video-play" type="button" aria-label="Play the explainer video"><span class="dot"><Icon name="play" /></span>Watch the explainer</button>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">The problem</span>
+        <span class="eyebrow">The <em>problem</em></span>
         <h2>You're brilliant at the work. You're also <em>everything else.</em></h2>
         <p class="lead">Admin, research, follow-ups and compliance land on the same desk as the work you're paid for. Pick the one that sounds like you.</p>
       </div>
-      <div class="grid g4">
-        {AUDIENCES.map((a) => (
-          <a class="card" href={`/for/${a.slug}`}>
-            <h3>{a.label}</h3>
-            <p>{a.pains[0][1]}</p>
-            <span class="more">How Digiteam helps →</span>
+      <div class="grid g2">
+        {AUDIENCES.map((a, i) => (
+          <a class="card row" href={`/for/${a.slug}`}>
+            <span class="ic-chip"><Icon name={PAIN_ICONS[i % PAIN_ICONS.length]} /></span>
+            <div>
+              <h3>{a.label}</h3>
+              <p>{a.pains[0][1]}</p>
+              <span class="more">How Digiteam helps →</span>
+            </div>
           </a>
         ))}
       </div>
@@ -74,14 +91,14 @@ const faqs = FAQS.slice(0, 6);
   <section class="section alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">The solution</span>
+        <span class="eyebrow">The <em>solution</em></span>
         <h2>A team of six AI workers, <em>deployed for you.</em></h2>
         <p class="lead">Each one has its own persona, capabilities and purpose, tuned to how you work.</p>
       </div>
       <div class="grid g3">
-        <div class="principle"><span class="num">01</span><h3>Not a chatbot</h3><p>Purpose-built workers with context about your role, your workflows and the way you operate, instead of a blank prompt box.</p></div>
-        <div class="principle"><span class="num">02</span><h3>No homework</h3><p>We do the setup end to end. You get a working system handed over, not a course to study.</p></div>
-        <div class="principle"><span class="num">03</span><h3>Not generic</h3><p>Every worker is scoped to your role, your industry and your Australian regulatory environment.</p></div>
+        <div class="card principle"><span class="num" aria-hidden="true">01</span><span class="ic-chip lg"><Icon name="bot" /></span><h3>Not a chatbot</h3><p>Purpose-built workers with context about your role, your workflows and the way you operate, instead of a blank prompt box.</p></div>
+        <div class="card principle"><span class="num" aria-hidden="true">02</span><span class="ic-chip lg"><Icon name="wrench" /></span><h3>No homework</h3><p>We do the setup end to end. You get a working system handed over, not a course to study.</p></div>
+        <div class="card principle"><span class="num" aria-hidden="true">03</span><span class="ic-chip lg"><Icon name="crosshair" /></span><h3>Not generic</h3><p>Every worker is scoped to your role, your industry and your Australian regulatory environment.</p></div>
       </div>
     </div>
   </section>
@@ -89,19 +106,19 @@ const faqs = FAQS.slice(0, 6);
   <section class="section" id="team">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Meet the team</span>
+        <span class="eyebrow">Meet the <em>team</em></span>
         <h2>Six workers. Every one <em>shaped around you.</em></h2>
         <p class="lead">Tap a card to see how each worker earns its keep.</p>
       </div>
       <div class="workers">{TEAM.map((w) => <WorkerCard w={w} />)}</div>
-      <p style="margin-top:22px"><a href="/team">Compare all six workers →</a></p>
+      <p style="margin-top:28px"><a href="/team">Compare all six workers →</a></p>
     </div>
   </section>
 
   <section class="section alt" id="roi">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">The ROI</span>
+        <span class="eyebrow">The <em>ROI</em></span>
         <h2>See what your time is <em>actually worth.</em></h2>
         <p class="lead">Drag the sliders to your own numbers.</p>
       </div>
@@ -112,39 +129,41 @@ const faqs = FAQS.slice(0, 6);
   <section class="section" id="how">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">How it works</span>
+        <span class="eyebrow">How it <em>works</em></span>
         <h2>Live in <em>{PRICING.liveInWeeks} weeks.</em></h2>
         <p class="lead">Three focused sessions, all remote over Microsoft Teams. You end up owning the system, with no dependency on us.</p>
       </div>
       <ol class="steps" style="list-style:none;padding:0;margin:0">
-        {STEPS.map((s, i) => <li class="step"><span class="n">{i + 1}</span><h3>{s.name}</h3><p>{s.body}</p><span class="len">{s.length}</span></li>)}
+        {STEPS.map((s, i) => <li class="step"><div class="head"><span class="ic-chip lg"><Icon name={STEP_ICONS[i]} /></span><span class="n" aria-hidden="true">{i + 1}</span></div><h3>{s.name}</h3><p>{s.body}</p><span class="len">{s.length}</span></li>)}
       </ol>
     </div>
   </section>
 
   <section class="section alt" id="pricing">
-    <div class="wrap grid g2" style="gap:40px;align-items:center">
-      <div class="stack">
-        <span class="eyebrow">The investment</span>
+    <div class="wrap grid g2" style="gap:48px;align-items:center">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">The <em>investment</em></span>
         <h2>One team. <em>{money(PRICING.total)} + GST.</em></h2>
         <p class="lead">That covers the whole {PRICING.projectMonths}-month project: {money(PRICING.implementation)} + GST upfront for setup and month-1 support, then {money(PRICING.management)} + GST for support in months 2 and 3. Your Claude subscription is separate; we'll help you pick the plan.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="/pricing">Pricing and FAQs</a><a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL}</a></div>
+        <div class="btn-row" style="margin-top:28px"><a class="btn btn-primary" href="/pricing">Pricing and FAQs</a><a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL} <Icon name="arrow" /></a></div>
       </div>
-      <div class="card" style="gap:14px">
+      <figure class="card quote-card" style="margin:0">
         <span class="eyebrow">Why us</span>
         <h3 style="font-size:1.5rem">Built by a practitioner, not a vendor.</h3>
         <p>Lance Rubin, CA (ex-PwC, KPMG, Investec, NAB) built this system for his own two businesses, Model Citizn and EXL Cloud, and runs it every day.</p>
-        <p class="quote" style="font-size:1.2rem">“We eat our own cooking every single day. I wouldn't hand you a worker I don't trust to run my own business.”</p>
+        <span class="qmark"><Icon name="quote" /></span>
+        <blockquote class="quote" style="margin:0">“We eat our own cooking every single day. I wouldn't hand you a worker I don't trust to run my own business.”</blockquote>
+        <figcaption class="by"><span class="avatar" aria-hidden="true">LR</span><span><b>Lance Rubin, CA</b><span>Founder · Model Citizn &amp; EXL Cloud</span></span></figcaption>
         <a href="/about">About Lance →</a>
-      </div>
+      </figure>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap narrow">
-      <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Common <em>questions.</em></h2></div>
+      <div class="sec-head"><h2>Common <em>questions.</em></h2></div>
       <Faq items={faqs} />
-      <p style="margin-top:20px"><a href="/pricing#faq">All pricing questions →</a></p>
+      <p style="margin-top:24px"><a href="/pricing#faq">All pricing questions →</a></p>
     </div>
   </section>
 

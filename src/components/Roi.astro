@@ -1,35 +1,39 @@
 ---
+import Icon from "./Icon.astro";
 import { ROI, PRICING, money } from "../lib/site.js";
 /* Server-renders the default result so the numbers are in the HTML; the script recalculates on input. */
 const monthly = Math.round(ROI.rate * ROI.hours * ROI.weeksPerMonth);
 const weeks = PRICING.total / (ROI.rate * ROI.hours);
 const fmtWeeks = (w) => { if (w < 0.75) return "under a week"; if (w >= ROI.weeksPerMonth) return `about ${Math.round((w / ROI.weeksPerMonth) * 10) / 10} months`; const r = Math.max(1, Math.round(w * 2) / 2); return `about ${r} week${r === 1 ? "" : "s"}`; };
+/* Coral fill up to the thumb, as on the live slider */
+const fill = (v, min, max) => { const p = ((v - min) / (max - min)) * 100; return `background:linear-gradient(to right,#f0653f ${p}%,#223049 ${p}%)`; };
 ---
 <div class="roi" id="roi-calc" data-wpm={ROI.weeksPerMonth} data-cost={PRICING.total}>
-  <div>
+  <div class="roi-in">
     <div class="field">
       <label for="roi-rate">What an hour of your time is worth <output id="roi-rate-out" for="roi-rate">{money(ROI.rate)}/hr</output></label>
-      <input id="roi-rate" type="range" min={ROI.minRate} max={ROI.maxRate} step="5" value={ROI.rate} />
+      <input id="roi-rate" type="range" min={ROI.minRate} max={ROI.maxRate} step="5" value={ROI.rate} style={fill(ROI.rate, ROI.minRate, ROI.maxRate)} />
     </div>
     <div class="field">
       <label for="roi-hours">Hours a week you'd hand over <output id="roi-hours-out" for="roi-hours">{ROI.hours} hrs</output></label>
-      <input id="roi-hours" type="range" min={ROI.minHours} max={ROI.maxHours} step="1" value={ROI.hours} />
+      <input id="roi-hours" type="range" min={ROI.minHours} max={ROI.maxHours} step="1" value={ROI.hours} style={fill(ROI.hours, ROI.minHours, ROI.maxHours)} />
     </div>
-    <p class="muted" style="margin-top:22px">Use your billable rate, or the value of the work you'd do instead of admin, not your salary cost. The hours are your own estimate of the admin, research and drafting you'd hand over. Months are 52 ÷ 12 = {ROI.weeksPerMonth} weeks.</p>
+    <p class="muted">Use your billable rate, or the value of the work you'd do instead of admin, not your salary cost. The hours are your own estimate of the admin, research and drafting you'd hand over. Months are 52 ÷ 12 = {ROI.weeksPerMonth} weeks.</p>
   </div>
   <div class="roi-out" aria-live="polite">
-    <div class="stat"><b id="roi-month">{money(monthly)}</b><span>Value reclaimed per month</span></div>
-    <div class="stat"><b id="roi-year">{money(Math.round(ROI.rate * ROI.hours * ROI.weeksPerMonth * 12))}</b><span>Value reclaimed per year</span></div>
-    <div class="stat wide"><b id="roi-payback">{fmtWeeks(weeks)}</b><span>of reclaimed time covers the full {money(PRICING.total)} + GST</span></div>
+    <div class="stat hl"><Icon name="banknote" /><b id="roi-month">{money(monthly)}</b><span>Value reclaimed per month</span></div>
+    <div class="stat"><Icon name="trending" /><b id="roi-year">{money(Math.round(ROI.rate * ROI.hours * ROI.weeksPerMonth * 12))}</b><span>Value reclaimed per year</span></div>
+    <div class="stat wide"><Icon name="clock" /><b id="roi-payback">{fmtWeeks(weeks)}</b><span>of reclaimed time covers the full {money(PRICING.total)} + GST</span></div>
   </div>
 </div>
 <script>
   const box = document.getElementById("roi-calc");
   if (box) {
-    const $ = (id) => document.getElementById(id);
-    const wpm = +box.dataset.wpm, cost = +box.dataset.cost;
+    const $ = (id) => document.getElementById(id) as HTMLInputElement;
+    const wpm = +box.dataset.wpm!, cost = +box.dataset.cost!;
     const fmt = (n) => "$" + Math.round(n).toLocaleString("en-AU");
     const weeksTxt = (w) => { if (w < 0.75) return "under a week"; if (w >= wpm) return `about ${Math.round((w / wpm) * 10) / 10} months`; const r = Math.max(1, Math.round(w * 2) / 2); return `about ${r} week${r === 1 ? "" : "s"}`; };
+    const paint = (el) => { const p = ((+el.value - +el.min) / (+el.max - +el.min)) * 100; el.style.background = `linear-gradient(to right,#f0653f ${p}%,#223049 ${p}%)`; };
     const calc = () => {
       const r = +$("roi-rate").value, h = +$("roi-hours").value;
       const m = Math.round(r * h * wpm);
@@ -38,6 +42,7 @@ const fmtWeeks = (w) => { if (w < 0.75) return "under a week"; if (w >= ROI.week
       $("roi-month").textContent = fmt(m);
       $("roi-year").textContent = fmt(r * h * wpm * 12);
       $("roi-payback").textContent = weeksTxt(cost / (r * h));
+      paint($("roi-rate")); paint($("roi-hours"));
     };
     $("roi-rate").addEventListener("input", calc);
     $("roi-hours").addEventListener("input", calc);

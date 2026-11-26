@@ -40,9 +40,6 @@ const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${t
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Digiteam articles" href="/rss.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
     {!IS_PREVIEW && (
       <script is:inline>
@@ -83,7 +80,42 @@ const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${t
         menu!.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
         toggle.textContent = open ? "✕" : "☰";
+        if (nav) nav.dataset.open = String(open);
       });
+
+      /* Hero background video: skip it for data-saver and reduced-motion visitors (the poster stays) */
+      const saveData = (navigator as any).connection?.saveData;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll<HTMLVideoElement>(".hero-video").forEach((v) => {
+        if (saveData || still) { v.removeAttribute("autoplay"); v.pause(); v.preload = "none"; }
+      });
+
+      /* Inline explainer: the play overlay starts the video and hides while it plays */
+      document.querySelectorAll<HTMLElement>(".video-card").forEach((card) => {
+        const v = card.querySelector("video");
+        const btn = card.querySelector(".video-play");
+        if (!v || !btn) return;
+        btn.addEventListener("click", () => { v.muted = false; v.play().catch(() => {}); });
+        v.addEventListener("play", () => (card.dataset.playing = "true"));
+        v.addEventListener("pause", () => (card.dataset.playing = "false"));
+        v.addEventListener("ended", () => (card.dataset.playing = "false"));
+      });
+
+      /* Scroll reveals, as on the live site: fade up as each block enters the viewport */
+      if ("IntersectionObserver" in window && !still) {
+        const sel = ".sec-head, .video-head, .video-card, .card, .flip, .step, .price-card, .roi-in, .stat, .faq details, .pain, .total-band, .cta-band";
+        const els = Array.from(document.querySelectorAll<HTMLElement>(`main section:not(.hero) :is(${sel})`));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach((el) => {
+          if (el.parentElement?.closest(".reveal")) return;
+          const i = Array.from(el.parentElement?.children || []).indexOf(el);
+          el.style.setProperty("--d", `${Math.min(Math.max(i, 0) * 0.07, 0.35)}s`);
+          el.classList.add("reveal");
+          io.observe(el);
+        });
+      }
 
       /* Worker flip cards: click anywhere on a card (except links) to flip */
       document.querySelectorAll<HTMLElement>("[data-flip]").forEach((card) => {

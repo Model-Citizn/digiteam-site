@@ -2,12 +2,18 @@
 import Icon from "./Icon.astro";
 import { LINKS, BUY_LABEL } from "../lib/site.js";
 const { title = "Ready to build your digital team?", body = "Book a free 30-minute discovery call. We'll map your workflows and show you what your six workers could do. No obligation." } = Astro.props;
+/* Last two words in coral ("digital team?"), as on the live closing section */
+const html = title.replace(/(\S+\s+\S+\??)$/, "<em>$1</em>");
 ---
-<section class="section"><div class="wrap"><div class="cta-band">
-  <h2 set:html={title.replace(/(\S+\??)$/, "<em>$1</em>")} />
-  <p class="lead">{body}</p>
-  <div class="btn-row">
-    <a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a>
-    <a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL} <Icon name="arrow" /></a>
-  </div>
-</div></div></section>
+<section class="cta-section">
+  <div class="cta-aurora" aria-hidden="true"></div>
+  <div class="cta-grid-tex" aria-hidden="true"></div>
+  <div class="wrap"><div class="cta-band">
+    <h2 set:html={html} />
+    <p class="lead">{body}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a>
+      <a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL} <Icon name="arrow" /></a>
+    </div>
+  </div></div>
+</section>

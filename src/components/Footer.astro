@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import { SITE, TEAM, AUDIENCES, LINKS } from "../lib/site.js";
 const year = new Date().getFullYear();
 ---
@@ -6,7 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-grid">
       <div class="stack" style="gap:12px">
-        <a class="logo" href="/"><img src="/icon-512.png" alt="" width="30" height="30" />Digiteam</a>
+        <Logo height={28} />
         <p>A done-for-you AI digital team on Claude, set up by Chartered Accountant Lance Rubin.</p>
         <p>Contact Lance: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.phone}</p>
       </div>
