@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
       <div class="stack" style="gap:12px">
         <a class="logo" href="/"><img src="/icon-512.png" alt="" width="30" height="30" />Digiteam</a>
         <p>A done-for-you AI digital team on Claude, set up by Chartered Accountant Lance Rubin.</p>
-        <p>Contact Lance: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p>Contact Lance: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.phone}</p>
       </div>
       <div><h4>The team</h4><ul>{TEAM.map((w) => <li><a href={`/team/${w.slug}`}>{w.name} · {w.role}</a></li>)}</ul></div>
       <div><h4>Who it's for</h4><ul>{AUDIENCES.map((a) => <li><a href={`/for/${a.slug}`}>{a.label}</a></li>)}</ul>
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
       </ul></div>
     </div>
     <div class="legal">
-      <span>© {year} {SITE.legalName}{SITE.abn ? ` · ABN ${SITE.abn}` : ""}. Digiteam is a service of {SITE.legalName}, {SITE.locality} {SITE.region}.</span>
+      <span>© {year} {SITE.legalName}{SITE.abn ? ` · ABN ${SITE.abn}` : ""}. Digiteam is a service of {SITE.legalName}, {SITE.street}, {SITE.locality} {SITE.region} {SITE.postcode}.</span>
       <span>Powered by Claude. Claude is a trademark of Anthropic; Digiteam is independent of Anthropic.</span>
     </div>
   </div>

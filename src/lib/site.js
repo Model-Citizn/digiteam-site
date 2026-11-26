@@ -7,13 +7,16 @@
 
 export const SITE = {
   name: "Digiteam",
-  legalName: "Model Citizn", // confirmed by Lance Rubin, Nov 2026. ⚠ add "Pty Ltd" if that is the registered name
-  abn: "", // ⚠ add the ABN — shown in the footer, terms and Organization schema once set
+  legalName: "Model Citizn Pty Limited", // as on modelcitizn.com (privacy policy), Nov 2026
+  abn: "", // ⚠ not published on modelcitizn.com; add the ABN — shown in the footer, terms and Organization schema once set
   url: "https://digiteam.com.au",
   tagline: "Your AI digital team. Built for you.",
   description:
     "Digiteam sets up six AI digital workers on Claude for consultants, CFOs and founders: ops, strategy, research, builds, compliance and a chief of staff.",
   email: "lance@modelcitizn.com",
+  phone: "+61 405 329 098",
+  street: "Level 4, 80 Market St",
+  postcode: "3205",
   locality: "Melbourne",
   region: "VIC",
   country: "AU",
@@ -21,9 +24,9 @@ export const SITE = {
     name: "Lance Rubin",
     jobTitle: "Founder",
     credentials: "CA",
-    linkedin: "", // ⚠ add Lance's LinkedIn profile URL (links + Person schema use it when set)
+    linkedin: "https://www.linkedin.com/in/financial-modelling", // from modelcitizn.com
   },
-  sameAs: ["https://www.modelcitizn.com", "https://exlcloud.io", "https://maven.com/modelcitizn"],
+  sameAs: ["https://www.modelcitizn.com", "https://exlcloud.io", "https://maven.com/modelcitizn", "https://www.facebook.com/modelcitizn/", "https://www.youtube.com/@modelcitizn1281", "https://x.com/model_citizn"],
   updated: "2026-11-26", // shown as "Last updated" on core pages
 };
 

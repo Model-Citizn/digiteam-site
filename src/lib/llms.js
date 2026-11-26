@@ -13,7 +13,7 @@ function summary() {
   return [
     `# ${SITE.name}`,
     "",
-    `> ${SITE.name} is a done-for-you service that sets up six AI digital workers on Claude (Anthropic) for consultants, fractional CFOs, executives and founders. Each worker does one job: operations, strategy, research, builds, legal and compliance, and a chief of staff that coordinates the rest. It is a service of ${SITE.legalName}, based in ${SITE.locality}, Australia, run by Lance Rubin CA.`,
+    `> ${SITE.name} is a done-for-you service that sets up six AI digital workers on Claude (Anthropic) for consultants, fractional CFOs, executives and founders. Each worker does one job: operations, strategy, research, builds, legal and compliance, and a chief of staff that coordinates the rest. It is a service of ${SITE.legalName} (${SITE.street}, ${SITE.locality} ${SITE.region} ${SITE.postcode}, Australia), run by Lance Rubin CA.`,
     "",
     "Key facts:",
     "",
@@ -21,7 +21,7 @@ function summary() {
     `- Setup: ${PRICING.sessions} remote sessions over Microsoft Teams (${STEPS.map((s) => s.name.toLowerCase()).join("; ")}). Live in ${PRICING.liveInWeeks} weeks.`,
     "- Ownership: the workers run in the client's own Claude account and the client keeps them. No ongoing licence fee.",
     "- Control: workers draft and prepare; the client approves anything sent, signed, booked or published. The compliance worker is not a lawyer and does not give legal advice.",
-    `- Contact: ${SITE.email}. Book a call: ${U("/contact")}`,
+    `- Contact: Lance Rubin, ${SITE.email}, ${SITE.phone}. Book a call: ${U("/contact")}`,
   ].join("\n");
 }
 
