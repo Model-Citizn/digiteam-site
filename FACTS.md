@@ -18,6 +18,7 @@ the old site or inferred; do not reuse in new copy until confirmed.
 | Co-author, CA ANZ Financial Modelling Study Guide | About | Old site | To confirm |
 | Creator of the AI-Powered Accountant course (Maven) | About | Old site | To confirm |
 | CCH-certified trainer | About | Old site | To confirm |
+| ACCA trainer | About | Lance, 26 Nov 2026 | Confirmed |
 | FMI certification | Removed | Lance, 26 Nov 2026: drop for now | Removed |
 | Worker "In action" examples (40-email backlog into 6 decisions; briefing pack overnight; non-compliant clause caught; spreadsheet to dashboard; hole in a proposal; board pack in a day) | Home, team pages, results | Old site | To confirm |
 | Live in 2–3 weeks; 3 sessions (60–90, 60–90, 60 min) over Teams | How it works, pricing | Old site + Lance's pricing confirmation | To confirm |
