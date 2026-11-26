@@ -1,5 +1,5 @@
 /* Structured data (JSON-LD) builders. Fed from site.js so prices and facts never drift. */
-import { SITE, PRICING, TEAM, STEPS } from "./site.js";
+import { SITE, PRICING, TEAM, STEPS, abs } from "./site.js";
 
 const ORG_ID = SITE.url + "/#org";
 const PERSON_ID = SITE.url + "/about#lance-rubin";
@@ -11,7 +11,7 @@ export const orgJsonLd = () => ({
   name: SITE.name,
   legalName: SITE.legalName,
   ...(SITE.abn ? { taxID: SITE.abn } : {}),
-  url: SITE.url,
+  url: abs("/"),
   logo: SITE.url + "/icon-512.png",
   image: SITE.url + "/og.png",
   description: SITE.description,
@@ -23,6 +23,33 @@ export const orgJsonLd = () => ({
   parentOrganization: { "@type": "Organization", name: SITE.legalName, url: "https://www.modelcitizn.com" },
   sameAs: SITE.sameAs,
   knowsAbout: ["AI digital workers", "Claude", "AI agents for professional services", "Workflow automation", "Fractional CFO practice"],
+});
+
+/* WebSite: tells search and AI engines the site's name and who publishes it */
+export const websiteJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": SITE.url + "/#website",
+  name: SITE.name,
+  url: SITE.url + "/",
+  inLanguage: "en-AU",
+  publisher: { "@id": ORG_ID },
+});
+
+/* The home-page explainer video. uploadDate = when the video was first published (added to the original site, 8 Jun 2026). */
+export const explainerVideoJsonLd = ({ description, transcript } = {}) => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Digiteam explainer: see your AI team in action",
+  description: description || "How Digiteam's six AI workers split a working week between them, and where you stay in charge.",
+  thumbnailUrl: SITE.url + "/media/digiteam-explainer-poster.jpg",
+  contentUrl: SITE.url + "/media/digiteam-explainer.mp4",
+  embedUrl: SITE.url + "/",
+  uploadDate: "2026-06-08",
+  duration: "PT47S",
+  inLanguage: "en-AU",
+  publisher: { "@id": ORG_ID },
+  ...(transcript ? { transcript } : {}),
 });
 
 export const serviceJsonLd = () => ({
@@ -39,12 +66,12 @@ export const serviceJsonLd = () => ({
     priceCurrency: PRICING.currency,
     priceSpecification: { "@type": "PriceSpecification", price: PRICING.total.toFixed(2), priceCurrency: PRICING.currency, valueAddedTaxIncluded: false },
     description: `$${PRICING.implementation} + GST implementation (incl. month-1 support) and $${PRICING.management} + GST support for months 2–3. Claude subscription not included.`,
-    url: SITE.url + "/pricing",
+    url: abs("/pricing"),
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "The six workers",
-    itemListElement: TEAM.map((w) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: `${w.name}: ${w.searchName}`, description: w.answer, url: `${SITE.url}/team/${w.slug}` } })),
+    itemListElement: TEAM.map((w) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: `${w.name}: ${w.searchName}`, description: w.answer, url: abs(`/team/${w.slug}`) } })),
   },
 });
 
@@ -56,7 +83,7 @@ export const personJsonLd = () => ({
   honorificSuffix: SITE.founder.credentials,
   jobTitle: "Founder, Digiteam; CEO, Model Citizn and EXL Cloud",
   worksFor: { "@id": ORG_ID },
-  url: SITE.url + "/about",
+  url: abs("/about"),
   sameAs: [SITE.founder.linkedin, "https://www.modelcitizn.com", "https://maven.com/modelcitizn"].filter(Boolean),
   alumniOf: ["PwC", "KPMG", "Investec", "National Australia Bank"].map((name) => ({ "@type": "Organization", name })),
   hasCredential: [{ "@type": "EducationalOccupationalCredential", credentialCategory: "Professional designation", name: "Chartered Accountant (CA ANZ)" }],
@@ -72,7 +99,7 @@ export const faqJsonLd = (items) => ({
 export const breadcrumbJsonLd = (crumbs) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: crumbs.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path })),
+  itemListElement: crumbs.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),
 });
 
 export const howToJsonLd = () => ({
@@ -89,8 +116,8 @@ export const articleJsonLd = ({ title, description, path, date, updated }) => ({
   "@type": "Article",
   headline: title,
   description,
-  url: SITE.url + path,
-  mainEntityOfPage: SITE.url + path,
+  url: abs(path),
+  mainEntityOfPage: abs(path),
   datePublished: date.toISOString().slice(0, 10),
   dateModified: (updated || date).toISOString().slice(0, 10),
   author: { "@id": PERSON_ID, "@type": "Person", name: SITE.founder.name },

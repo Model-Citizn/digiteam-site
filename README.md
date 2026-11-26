@@ -8,6 +8,8 @@ Astro rebuild of the Digiteam site (static HTML, SEO/AEO-ready). Same approach a
 | Articles / comparison pages | `src/content/articles/*.md`, `src/content/compare/*.md` |
 | Page layouts | `src/pages/**` · shared pieces in `src/components/` · styles in `src/styles/global.css` |
 | Social card | `node scripts/make-og.cjs` → `public/og.png` |
+| Any absolute URL (canonical, JSON-LD, llms.txt) | build it with `abs()` from `src/lib/site.js`, so it matches the served `/page/` form |
+| Sitemap dates | articles/compare use their front-matter `date`/`updated`; other pages use `SITE.updated` — bump it when core copy changes |
 
 ```bash
 npm ci && npm run dev    # http://localhost:4321

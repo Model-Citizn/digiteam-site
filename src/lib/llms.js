@@ -1,7 +1,7 @@
 /* llms.txt / llms-full.txt (https://llmstxt.org), generated from site.js + content collections. */
 import { getCollection } from "astro:content";
-import { SITE, PRICING, TEAM, AUDIENCES, STEPS, FAQS, money, inclGst } from "./site.js";
-const U = (p) => SITE.url + p;
+import { SITE, PRICING, TEAM, AUDIENCES, STEPS, FAQS, money, inclGst, abs } from "./site.js";
+const U = abs;
 
 async function load() {
   const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);

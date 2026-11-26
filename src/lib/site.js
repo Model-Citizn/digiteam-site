@@ -35,6 +35,14 @@ export const SITE = {
  *   SITE_ENV=production → indexable           ← only the live digiteam.com.au build
  *   anything else       → staging: noindex everywhere, robots.txt disallows all, staging bar shown
  */
+/* Absolute URL for a page, in the form GitHub Pages actually serves: directories end in "/" (/about redirects to /about/).
+ * Use for canonical tags, structured data, llms.txt and anything else that names a URL. Files (/llms.txt) are left alone. */
+export const abs = (p = "/") => {
+  const [path, hash] = p.split("#");
+  const clean = path === "" || path === "/" ? "/" : /\.[a-z0-9]+$/i.test(path) || path.endsWith("/") ? path : path + "/";
+  return SITE.url + clean + (hash ? "#" + hash : "");
+};
+
 export const IS_PRODUCTION =
   (typeof process !== "undefined" && process.env.SITE_ENV === "production") || import.meta.env?.SITE_ENV === "production";
 /* PREVIEW=1 builds the relative-link copy used for the Claude artifact review (no frame-buster). */

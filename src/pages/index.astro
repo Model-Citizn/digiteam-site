@@ -6,7 +6,7 @@ import Roi from "../components/Roi.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/Cta.astro";
 import { SITE, TEAM, AUDIENCES, STEPS, FAQS, PRICING, LINKS, BUY_LABEL, money } from "../lib/site.js";
-import { serviceJsonLd, faqJsonLd, personJsonLd } from "../lib/seo.js";
+import { serviceJsonLd, faqJsonLd, personJsonLd, websiteJsonLd, explainerVideoJsonLd } from "../lib/seo.js";
 
 /* Worker positions around "You" (top %, left %), same layout as the live hero */
 const ORBIT = [[6, 50], [26, 90], [72, 86], [92, 50], [72, 14], [26, 10]];
@@ -17,7 +17,7 @@ const faqs = FAQS.slice(0, 6);
 <Base
   title="Digiteam: AI digital workers for consultants and founders"
   description={SITE.description}
-  jsonLd={[serviceJsonLd(), personJsonLd(), faqJsonLd(faqs)]}
+  jsonLd={[websiteJsonLd(), serviceJsonLd(), personJsonLd(), faqJsonLd(faqs), explainerVideoJsonLd()]}
 >
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">

@@ -5,13 +5,13 @@
  */
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, LINKS, IS_PRODUCTION, IS_PREVIEW } from "../lib/site.js";
+import { SITE, LINKS, IS_PRODUCTION, IS_PREVIEW, abs } from "../lib/site.js";
 import { orgJsonLd } from "../lib/seo.js";
 import "../styles/global.css";
 
 const { title, description, canonical, ogType = "website", jsonLd = [], noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const canonicalUrl = canonical || SITE.url + (path === "/" ? "/" : path);
+const canonicalUrl = canonical || abs(path);
 const ld = [orgJsonLd(), ...jsonLd];
 const indexable = IS_PRODUCTION && !noindex;
 const fullTitle = title.includes("Digiteam") || title.length > 49 ? title : `${title} | Digiteam`;

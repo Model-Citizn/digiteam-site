@@ -5,7 +5,7 @@ import Crumbs from "../../components/Crumbs.astro";
 import Answer from "../../components/Answer.astro";
 import Faq from "../../components/Faq.astro";
 import Cta from "../../components/Cta.astro";
-import { TEAM, PRICING, LINKS, SITE, money } from "../../lib/site.js";
+import { TEAM, PRICING, LINKS, SITE, money, abs } from "../../lib/site.js";
 import { breadcrumbJsonLd, faqJsonLd, clip } from "../../lib/seo.js";
 
 export function getStaticPaths() { return TEAM.map((w) => ({ params: { slug: w.slug }, props: { w } })); }
@@ -13,7 +13,7 @@ const { w } = Astro.props;
 const crumbs = [["Home", "/"], ["The team", "/team"], [`${w.name}: ${w.searchName}`, `/team/${w.slug}`]];
 const others = TEAM.filter((o) => o.slug !== w.slug);
 const acc = w.accent === "steel" ? "steel" : "";
-const svc = { "@context": "https://schema.org", "@type": "Service", name: `${w.name}, ${w.searchName}`, description: w.answer, provider: { "@id": SITE.url + "/#org" }, url: `${SITE.url}/team/${w.slug}`, isRelatedTo: { "@type": "Service", name: "Digiteam AI digital team setup", url: SITE.url + "/pricing" } };
+const svc = { "@context": "https://schema.org", "@type": "Service", name: `${w.name}, ${w.searchName}`, description: w.answer, provider: { "@id": SITE.url + "/#org" }, url: abs(`/team/${w.slug}`), isRelatedTo: { "@type": "Service", name: "Digiteam AI digital team setup", url: abs("/pricing") } };
 ---
 <Base title={`${w.name}, your ${w.searchName}`} description={clip(w.answer, 155)} jsonLd={[breadcrumbJsonLd(crumbs), svc, faqJsonLd(w.faqs)]}>
   <section class="wrap page-head">
