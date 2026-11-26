@@ -6,7 +6,7 @@ import Answer from "../components/Answer.astro";
 import Roi from "../components/Roi.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/Cta.astro";
-import { PRICING, FAQS, LINKS, money, inclGst } from "../lib/site.js";
+import { PRICING, FAQS, LINKS, BUY_LABEL, money, inclGst } from "../lib/site.js";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../lib/seo.js";
 const crumbs = [["Home", "/"], ["Pricing", "/pricing"]];
 ---
@@ -48,7 +48,7 @@ const crumbs = [["Home", "/"], ["Pricing", "/pricing"]];
     <div class="total-band">
       <div><span class="eyebrow">Total, {PRICING.projectMonths}-month project</span><br /><b>{money(PRICING.total)} + GST</b> <span class="muted">({money(inclGst(PRICING.total))} incl. GST)</span></div>
       <div class="btn-row">
-        <a class="btn btn-primary" href={LINKS.buy} target="_blank" rel="noopener">Buy now · start this week</a>
+        <a class="btn btn-primary" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL}</a>
         <a class="btn btn-ghost" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free call first</a>
       </div>
     </div>

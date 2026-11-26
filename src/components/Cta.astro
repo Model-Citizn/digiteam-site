@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { LINKS } from "../lib/site.js";
+import { LINKS, BUY_LABEL } from "../lib/site.js";
 const { title = "Ready to build your digital team?", body = "Book a free 30-minute discovery call. We'll map your workflows and show you what your six workers could do. No obligation." } = Astro.props;
 ---
 <section class="section"><div class="wrap"><div class="cta-band">
@@ -8,6 +8,6 @@ const { title = "Ready to build your digital team?", body = "Book a free 30-minu
   <p class="lead">{body}</p>
   <div class="btn-row">
     <a class="btn btn-primary" href={LINKS.book} target="_blank" rel="noopener"><Icon name="calendar" />Book a free discovery call</a>
-    <a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">Buy now · start this week <Icon name="arrow" /></a>
+    <a class="btn btn-ghost" href={LINKS.buy} target="_blank" rel="noopener">{BUY_LABEL} <Icon name="arrow" /></a>
   </div>
 </div></div></section>

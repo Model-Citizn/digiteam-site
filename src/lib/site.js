@@ -54,14 +54,17 @@ export const PRICING = {
 export const inclGst = (n) => Math.round(n * (1 + PRICING.gstRate));
 export const money = (n) => "$" + n.toLocaleString("en-AU");
 export const PRICE_LINE = `${money(PRICING.total)} + GST`; // "$3,000 + GST"
+/* Label for every button that goes to LINKS.buy. That Stripe link charges the setup fee only, so say so. */
+export const BUY_LABEL = `Pay ${money(PRICING.implementation)} + GST setup · start this week`;
 
 /* ROI calculator defaults (same as the old site). weeksPerMonth = 52/12. */
 export const ROI = { rate: 150, minRate: 75, maxRate: 400, hours: 9, minHours: 3, maxHours: 20, weeksPerMonth: 4.33 };
 
 export const LINKS = {
-  book: "https://www.calendly.com/model_citizn",
-  buy: "https://buy.stripe.com/3cIbJ3czB8f1gRC9TY6Ri00",
+  book: "https://calendly.com/model_citizn", // swap for a dedicated Digiteam discovery-call event if Lance sets one up
+  buy: "https://buy.stripe.com/3cIbJ3czB8f1gRC9TY6Ri00", // setup fee ($2,500 + GST) — Lance is fixing tax/product name in Stripe; replace URL when he sends the new one
   explainer: "/media/digiteam-explainer.mp4",
+  explainerPoster: "/media/digiteam-explainer-poster.jpg",
   modelCitizn: "https://www.modelcitizn.com",
   exlCloud: "https://exlcloud.io",
   maven: "https://maven.com/modelcitizn",
