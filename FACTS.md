@@ -17,7 +17,8 @@ the old site or inferred; do not reuse in new copy until confirmed.
 | Chartered Accountant, ex-PwC, KPMG, Investec, NAB | About, home, schema | Old site; Lance's profile | To confirm |
 | Co-author, CA ANZ Financial Modelling Study Guide | About | Old site | To confirm |
 | Creator of the AI-Powered Accountant course (Maven) | About | Old site | To confirm |
-| CCH-certified trainer · FMI-certified financial modeller | About | Old site | To confirm |
+| CCH-certified trainer | About | Old site | To confirm |
+| FMI certification | Removed | Lance, 26 Nov 2026: drop for now | Removed |
 | Worker "In action" examples (40-email backlog into 6 decisions; briefing pack overnight; non-compliant clause caught; spreadsheet to dashboard; hole in a proposal; board pack in a day) | Home, team pages, results | Old site | To confirm |
 | Live in 2–3 weeks; 3 sessions (60–90, 60–90, 60 min) over Teams | How it works, pricing | Old site + Lance's pricing confirmation | To confirm |
 | Supports Google Workspace as well as Microsoft 365 | Hulk page, Copilot comparison | Inferred | To confirm |
