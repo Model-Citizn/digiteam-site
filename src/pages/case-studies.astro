@@ -23,20 +23,36 @@ const CASES = [
     results: ["A 40-email backlog cleared into 6 decisions before 9am", "A full briefing pack built overnight for a 30-minute meeting", "A non-compliant clause caught before a contract was signed"],
   },
   {
-    who: "Aaron Lane",
-    tag: "Client",
-    title: "[Headline result for Aaron, to confirm]",
-    body: ["[Aaron's role and business, which workers he uses most, and what changed. Lance to supply, and Aaron to approve the wording.]"],
-    results: [],
-    draft: true,
+    who: "Founder and CEO of an Australian virtual CFO firm",
+    tag: "Client · fractional CFO",
+    title: "A fractional CFO firm moves from reactive to ahead of the client",
+    body: [
+      "The firm looks after around 20 clients and produces board reports for six or seven of them. The founder set out three problems: stopping being reactive and running scenario forecasts for clients, adding capacity without adding headcount, and handling a steady stream of ad hoc client questions that needed a quick, researched answer.",
+      "We started with a deployment blueprint that mapped the six workers and 43 supporting skills to the way the firm actually works. Once the founder signed it off, the skills were rebuilt in the founder's name and delivered as a Claude plugin with an operating manual. We installed and tested it live in a working session, then ran a one-hour session each week to tune it. The founder also learned to build new client-specific skills, so the team keeps growing after handover.",
+      "The Digiteam runs alongside a reporting rebuild on EXL Cloud. Xero data now feeds a driver-based three-way model and Power BI. The next step is turning the firm's in-house variance-commentary prompt into a documented Claude skill.",
+    ],
+    results: [
+      "Deployment blueprint: six workers and 43 skills mapped to the firm's work",
+      "Plugin installed and tested within two weeks of sign-up",
+      "Research-and-draft support for quick-turnaround client queries",
+      "The founder now builds new client-specific skills in-house",
+    ],
   },
   {
-    who: "Sarah Balmer and team",
-    tag: "Client · team rollout",
-    title: "[Headline result for Sarah's team, to confirm]",
-    body: ["[Sarah's business, how the workers were set up for the wider team, and what changed. Lance to supply, and Sarah to approve the wording.]"],
-    results: [],
-    draft: true,
+    who: "Founder and CEO of an Australian marketing agency",
+    tag: "Client · marketing agency",
+    title: "A marketing agency turns a sprawling skills library into an eight-worker team",
+    body: [
+      "The founder had already built a library of Claude skills, in two batches, but they overlapped, some were oversized, and outputs drifted between chats. The agency was stretched for capacity and wanted a team it could rely on, and eventually one it could offer to its own clients.",
+      "We benchmarked every skill against our assessment rubric (triggers, boundaries, gotchas and scoping tests) and sent back a consolidated workbook with a verdict and a recommended fix for each one. We matched the cleaned skills to job descriptions for the agency's current and planned roles, removed the duplicates, and started with the operations worker: inbox triage, meeting prep and scheduled briefings.",
+      "The full team was delivered as an agency-branded Claude plugin. It came with an editable operating manual, a test case to run on day one, and a team debate to see the workers argue a problem from different angles. We also set up per-client design systems in Claude Design, so creative work stops drifting, and agreed check-ins at three, six and nine months.",
+    ],
+    results: [
+      "Every existing skill benchmarked, with a verdict and a fix",
+      "Duplicates removed and skills matched to real job descriptions",
+      "An eight-worker team delivered as one branded plugin with an operating manual",
+      "A modular approach the agency now presents to its own clients",
+    ],
   },
   {
     who: "An Australian construction contractor",
@@ -55,7 +71,7 @@ const CASES = [
   <section class="wrap page-head">
     <Crumbs items={crumbs} />
     <h1>How people use <em>their Digiteam.</em></h1>
-    <Answer text="Digiteam was built for Lance Rubin's own four businesses and is now used by consultants, founders and their teams. Most setups use the core six workers. Some add a custom worker for an industry job, such as an AI estimator for a construction contractor's tendering." />
+    <Answer text="Digiteam was built for Lance Rubin's own four businesses. It is now used by a virtual CFO firm, a marketing agency and a construction contractor. Most setups start with the core six workers and add skills for the client's own work. Some add a custom worker for an industry job, such as an AI estimator for tendering." />
   </section>
   <section class="wrap grid" style="padding-bottom:72px;gap:22px">
     {CASES.map((c) => (
