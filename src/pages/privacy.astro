@@ -1,11 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { SITE, IS_PRODUCTION } from "../lib/site.js";
+import { SITE, IS_PRODUCTION, ANALYTICS } from "../lib/site.js";
 const crumbs = [["Home", "/"], ["Privacy policy", "/privacy"]];
+/* The analytics wording follows the config, so the policy never describes a tag the site isn't loading. */
+const ga = Boolean(ANALYTICS.ga4);
 ---
 <Base title="Privacy policy" description="How Model Citizn, which runs Digiteam, collects, uses and protects personal information under the Australian Privacy Principles.">
-  <section class="wrap page-head narrow" style="margin-inline:auto"><Crumbs items={crumbs} /><h1 style="font-size:clamp(2rem,4vw,3rem)">Privacy policy</h1><p class="updated">Last updated 26 November 2026</p>
+  <section class="wrap page-head narrow" style="margin-inline:auto"><Crumbs items={crumbs} /><h1 style="font-size:clamp(2rem,4vw,3rem)">Privacy policy</h1><p class="updated">Last updated {ga ? "30 November 2026" : "26 November 2026"}</p>
     {!IS_PRODUCTION && <p class="draft-note">Draft for legal review before launch.</p>}
   </section>
   <section class="wrap narrow" style="margin-inline:auto;padding-bottom:80px"><div class="prose">
@@ -16,14 +18,22 @@ const crumbs = [["Home", "/"], ["Privacy policy", "/privacy"]];
       <li>Booking details when you schedule a call through Calendly.</li>
       <li>Payment and billing details processed by Stripe. We don't see or store your full card number.</li>
       <li>Information about your workflows and tools that you share during discovery and setup sessions.</li>
-      <li>Basic website usage data, such as pages visited and device type, if analytics are enabled.</li>
+      {ga
+        ? <li>Website usage data collected by Google Analytics: pages visited, how you arrived (for example a search or a link), approximate location, device and browser, and which buttons you use, such as booking a call or watching the explainer.</li>
+        : <li>Basic website usage data, such as pages visited and device type, if analytics are enabled.</li>}
     </ul>
+    {ga && (
+      <>
+        <h2>Cookies and analytics</h2>
+        <p>This site uses Google Analytics, which sets cookies to count visits and see which pages and buttons are used. It doesn't give us your name or email address, and we use it only to improve the site. You can block these cookies in your browser settings or with Google's opt-out add-on at tools.google.com/dlpage/gaoptout.</p>
+      </>
+    )}
     <h2>How we use it</h2>
     <p>To respond to enquiries, deliver and support the Digiteam service, invoice you, improve our service and, with your consent, send occasional updates. We don't sell personal information.</p>
     <h2>Your Claude account and connected tools</h2>
     <p>Your AI workers run inside your own Claude account, provided by Anthropic under Anthropic's terms and privacy policy. During setup we may, with your permission, access your Claude account and the tools you choose to connect so we can configure them. We access only what the setup needs, and you can remove our access at any time. We don't copy your emails, files or client data into our own systems.</p>
     <h2>Who we share it with</h2>
-    <p>Service providers who help us run the business, such as Calendly (scheduling), Stripe (payments), Microsoft (Teams and email) and our accounting software. Some of these providers store data outside Australia, including in the United States. We take reasonable steps to make sure they protect it.</p>
+    <p>Service providers who help us run the business, such as Calendly (scheduling), Stripe (payments), Microsoft (Teams and email){ga ? ", Google (website analytics)" : ""} and our accounting software. Some of these providers store data outside Australia, including in the United States. We take reasonable steps to make sure they protect it.</p>
     <h2>Security and retention</h2>
     <p>We take reasonable steps to protect personal information from misuse, loss and unauthorised access, and we keep it only as long as we need it for the purposes above or as the law requires.</p>
     <h2>Access, correction and complaints</h2>

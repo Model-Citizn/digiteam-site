@@ -1,0 +1,74 @@
+---
+/*
+ * GA4 tag plus Digiteam's conversion events. Same plumbing as modelcitizn.com, without a tag manager in between:
+ * the site is static, so the events are coded here and versioned with the site.
+ * Renders nothing unless this is a production build and ANALYTICS.ga4 is set (src/lib/site.js).
+ * PUBLIC_GA4_ID overrides the ID for a local test build only (e.g. PUBLIC_GA4_ID=G-TEST123 SITE_ENV=production npm run build).
+ */
+import { ANALYTICS, IS_PRODUCTION, IS_PREVIEW, PRICING } from "../lib/site.js";
+const id = (typeof process !== "undefined" && process.env.PUBLIC_GA4_ID) || ANALYTICS.ga4;
+const on = IS_PRODUCTION && !IS_PREVIEW && /^G-[A-Z0-9]{4,}$/.test(id || "");
+const cfg = JSON.stringify({ id, setupFee: PRICING.implementation, currency: PRICING.currency });
+---
+{on && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ cfg }}>
+      (function () {
+        var c = JSON.parse(cfg);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", c.id);
+
+        /* Where on the page a click happened: nav, hero, cta band, footer, a card, or the nearest section's heading */
+        function where(el) {
+          if (el.closest("#site-nav, #nav-mobile, nav")) return "nav";
+          if (el.closest("footer")) return "footer";
+          if (el.closest(".hero")) return "hero";
+          if (el.closest(".cta-section, .cta-band")) return "cta";
+          if (el.closest(".price-card")) return "pricing_card";
+          if (el.closest(".card, .flip")) return "card";
+          var s = el.closest("section");
+          var h = s && s.querySelector("h1, h2");
+          return h ? h.textContent.trim().slice(0, 60) : "page";
+        }
+        function send(name, params) {
+          params.page_path = location.pathname;
+          gtag("event", name, params);
+        }
+
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest && e.target.closest("a[href]");
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          var base = { cta_location: where(a), link_url: a.href, link_text: (a.textContent || "").trim().slice(0, 80) };
+          if (/calendly\.com/i.test(href)) send("book_call", base);
+          else if (/buy\.stripe\.com/i.test(href)) { base.value = c.setupFee; base.currency = c.currency; send("begin_checkout", base); }
+          else if (/^mailto:/i.test(href)) send("contact_email", base);
+          else if (/^tel:/i.test(href)) send("contact_phone", base);
+          /* Internal buttons (e.g. the nav "Book a call" → /contact): the first step of the booking funnel */
+          else if (a.classList.contains("btn") && a.host === location.host) send("cta_click", base);
+        }, { capture: true });
+
+        /* Explainer video (inline card or modal). The looping hero background is not counted. */
+        document.addEventListener("play", function (e) {
+          var v = e.target;
+          if (!v || v.tagName !== "VIDEO" || v.classList.contains("hero-video") || v.dataset.gaStarted) return;
+          v.dataset.gaStarted = "1";
+          send("video_start", { video_title: "Digiteam explainer", video_url: v.currentSrc || v.src, cta_location: v.closest("#video-modal") ? "modal" : "inline" });
+        }, true);
+
+        /* ROI calculator: once per page, on the first slider move */
+        var roiSent = false;
+        document.addEventListener("input", function (e) {
+          var t = e.target;
+          if (roiSent || !t || (t.id !== "roi-rate" && t.id !== "roi-hours")) return;
+          roiSent = true;
+          send("roi_calculator_use", { field: t.id === "roi-rate" ? "hourly_rate" : "hours_per_week" });
+        }, true);
+      })();
+    </script>
+  </>
+)}
