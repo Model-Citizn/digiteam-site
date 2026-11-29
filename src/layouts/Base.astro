@@ -5,7 +5,8 @@
  */
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, LINKS, IS_PRODUCTION, IS_PREVIEW, abs } from "../lib/site.js";
+import Analytics from "../components/Analytics.astro";
+import { SITE, LINKS, ANALYTICS, IS_PRODUCTION, IS_PREVIEW, abs } from "../lib/site.js";
 import { orgJsonLd } from "../lib/seo.js";
 import "../styles/global.css";
 
@@ -44,6 +45,8 @@ const snap = section ? SNAPS[section] || "office" : null;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Digiteam articles" href="/rss.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    {IS_PRODUCTION && ANALYTICS.googleSiteVerification && <meta name="google-site-verification" content={ANALYTICS.googleSiteVerification} />}
+    <Analytics />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
     {!IS_PREVIEW && (
       <script is:inline>

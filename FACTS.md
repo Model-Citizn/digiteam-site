@@ -27,3 +27,4 @@ the old site or inferred; do not reuse in new copy until confirmed.
 | "20 hours" DIY build example | DIY comparison | Illustrative | Confirmed (Lance, 26 Nov 2026) |
 | Agency worker lanes (e.g. Gus = business development, Ada = agency finance admin) | Agency article | Inferred from role names | Confirmed (Lance, 26 Nov 2026) |
 | Rafter's CRM/document connectors are live today | Estimator article | Skill says "when enabled" | Confirmed (Lance, 26 Nov 2026) |
+| Site uses Google Analytics (cookies) only to improve the site; it doesn't give us names or emails | Privacy policy (shown only once `ANALYTICS.ga4` is set) | Describes the GA4 tag added 30 Nov 2026 | To confirm |

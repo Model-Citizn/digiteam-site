@@ -43,6 +43,23 @@ export const abs = (p = "/") => {
   return SITE.url + clean + (hash ? "#" + hash : "");
 };
 
+/*
+ * Analytics and search verification: the same plumbing as modelcitizn.com (GA4 + Search Console), feeding the
+ * Marketing Command Centre. Loaded on production builds only; an empty value means that tag is not loaded at all.
+ *   ga4                      Measurement ID of the Digiteam GA4 property ("G-…"). Admin → Data streams → digiteam.com.au.
+ *   googleSiteVerification   Only if Search Console is verified by HTML tag. The DNS TXT record (domain property,
+ *                            as for sc-domain:modelcitizn.com) is preferred and needs nothing here.
+ * Conversion events sent to GA4 (mark the first three as key events in GA4 Admin → Events):
+ *   book_call (any Calendly link) · begin_checkout (Stripe setup-fee link, value = setup fee) · contact_email (mailto)
+ *   video_start (explainer, inline or modal) · roi_calculator_use (first move of an ROI slider on a page)
+ *   cta_click (internal buttons, e.g. nav "Book a call" → /contact, the first step before book_call)
+ * Each click event carries cta_location (nav, hero, cta, footer, card or the page section) and page_path.
+ */
+export const ANALYTICS = {
+  ga4: "",
+  googleSiteVerification: "",
+};
+
 export const IS_PRODUCTION =
   (typeof process !== "undefined" && process.env.SITE_ENV === "production") || import.meta.env?.SITE_ENV === "production";
 /* PREVIEW=1 builds the relative-link copy used for the Claude artifact review (no frame-buster). */

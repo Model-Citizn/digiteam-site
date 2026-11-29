@@ -9,6 +9,7 @@ Astro rebuild of the Digiteam site (static HTML, SEO/AEO-ready). Same approach a
 | Page layouts | `src/pages/**` · shared pieces in `src/components/` · styles in `src/styles/global.css` |
 | Social card | `node scripts/make-og.cjs` → `public/og.png` |
 | Any absolute URL (canonical, JSON-LD, llms.txt) | build it with `abs()` from `src/lib/site.js`, so it matches the served `/page/` form |
+| Analytics (GA4 ID, Search Console HTML tag) and the conversion events | `ANALYTICS` in `src/lib/site.js` · events in `src/components/Analytics.astro`. Production builds only; empty ID = no tag |
 | Sitemap dates | articles/compare use their front-matter `date`/`updated`; other pages use `SITE.updated` — bump it when core copy changes |
 
 ```bash
